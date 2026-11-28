@@ -149,6 +149,11 @@ export default function CardModels({ gridRef, buildModel, instructionsId, lighti
         context.drawImage(renderer.domElement, 0, 0);
         if (!canvas.dataset.modelReady) {
           canvas.dataset.modelReady = "true";
+          if (canvas.hasAttribute("data-model-control")) {
+            canvas.tabIndex = 0;
+            canvas.removeAttribute("aria-hidden");
+            canvas.setAttribute("aria-describedby", instructionsId);
+          }
           canvas.closest("a")?.setAttribute("aria-describedby", instructionsId);
         }
       } finally {
@@ -316,6 +321,11 @@ export default function CardModels({ gridRef, buildModel, instructionsId, lighti
       for (const { canvas } of cards.values()) {
         if (!canvas.dataset.modelReady) continue;
         delete canvas.dataset.modelReady;
+        if (canvas.hasAttribute("data-model-control")) {
+          canvas.removeAttribute("tabindex");
+          canvas.setAttribute("aria-hidden", "true");
+          canvas.removeAttribute("aria-describedby");
+        }
         canvas.closest("a")?.removeAttribute("aria-describedby");
       }
     }

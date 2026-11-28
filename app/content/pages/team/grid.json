@@ -194,17 +194,17 @@
               "Node.js",
               "PostgreSQL"
             ],
-            "href": "/work/leadflow-crm"
+            "href": "/services/web-development#study-lf-1"
           },
           {
             "title": "Atlantic RE Portal",
-            "subtitle": "Real estate portal with search and analytics.",
+            "subtitle": "Reinsurance portal with risk dashboards and role-based access.",
             "stack": [
               "Next.js",
               "tRPC",
               "MongoDB"
             ],
-            "href": "/work/atlantic-re-portal"
+            "href": "/services/web-development#study-wd-1"
           },
           {
             "title": "Canopy Arc Platform",
@@ -214,7 +214,7 @@
               "Tailwind",
               "Framer Motion"
             ],
-            "href": "/work/canopy-arc-platform"
+            "href": "/services/web-development#study-ca-1"
           }
         ]
       }

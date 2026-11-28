@@ -23,6 +23,7 @@ const sculptureLabels = {
   about: "Three layered architectural arches on a shared foundation",
   cookies: "Layered metal cookie with a bite and a privacy shield badge",
   terms: "Layered agreement pages with a bronze seal",
+  blog: "An open sculptural journal with layered pages and a bronze bookmark",
 };
 
 export default function SculptureVisual({
@@ -122,6 +123,12 @@ export default function SculptureVisual({
             </>
           ) : variant === "terms" ? (
             <ScrollText x="144" y="104" size={192} strokeWidth={1} />
+          ) : variant === "blog" ? (
+            <g stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M240 292c-42-25-89-30-149-21V112c62-10 108-4 149 23 41-27 87-33 149-23v159c-60-9-107-4-149 21Z" />
+              <path d="M240 135v157m-149-15v8c60-9 107-4 149 21 42-25 89-30 149-21v-8M259 293v27l8-5 8 5v-31" />
+              <path opacity=".6" d="M116 151c35-3 64 0 91 10m-91 15c35-3 64 0 91 10m-91 15c30-3 55 0 79 7m78-47c27-10 56-13 91-10m-91 35c27-10 56-13 91-10m-79 32c24-7 49-10 79-7" />
+            </g>
           ) : variant === "about" ? (
             <g stroke="currentColor" strokeWidth="2">
               <path d="M103 282V175a86 86 0 0 1 172 0v107M132 282V175a57 57 0 0 1 114 0v107" />

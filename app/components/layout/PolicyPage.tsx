@@ -15,7 +15,6 @@ type Props = {
   titleAccent: string;
   summary: string;
   visual: ReactNode;
-  fullHero?: boolean;
   sections: readonly PolicySection[];
   contactId?: string;
   contactTitle: string;
@@ -24,7 +23,7 @@ type Props = {
 };
 
 export default async function PolicyPage({
-  label, title, titleAccent, summary, visual, fullHero = false, sections,
+  label, title, titleAccent, summary, visual, sections,
   contactId = "policy-contact", contactTitle, contactBody, contactSubject,
 }: Props) {
   const contact = await getFooterContact();
@@ -33,7 +32,7 @@ export default async function PolicyPage({
 
   return (
     <div className="policy-page">
-      <StudioHero className={`policy-hero${fullHero ? " policy-hero-full" : ""}`} aria-labelledby="policy-title">
+      <StudioHero className="policy-hero" aria-labelledby="policy-title">
         <div className="policy-shell policy-hero-inner">
           <div className="policy-copy">
             <p className="policy-eyebrow">{label}</p>

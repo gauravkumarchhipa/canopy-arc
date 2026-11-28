@@ -1,102 +1,94 @@
-import Heading from "../../components/ui/Heading";
+import Image from "next/image";
+import Link from "next/link";
 import StudioHero from "../../components/layout/StudioHero";
+import Heading from "../../components/ui/Heading";
 import Button from "../../components/ui/Button";
 import ArrowIcon from "../../components/ui/ArrowIcon";
-import { workGrid } from "../../content/pages/work/grid";
 import WorkProductIcon from "../../components/sections/work/WorkProductIcon";
-import { ExternalLinkIcon } from "../../components/sections/work/work-product-icons";
-import Image from "next/image";
+import type { ProductLink } from "../../content/pages/work/grid";
+import ProjectModel from "./ProjectModel";
 
-type Project = (typeof workGrid.projects)[number];
-
-type ProjectProps = { project: Project };
-
-export function ProjectHero({ project }: ProjectProps) {
+export function ProjectHero({ project }: { project: ProductLink }) {
   return (
-    <StudioHero className="mt-6 overflow-hidden rounded-3xl border border-line">
-      <div className="relative px-6 py-10 sm:px-10 sm:py-12">
-        <div className="relative">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-            {project.category} • {project.year}
-          </p>
-          <Heading level={1} className="mt-3 font-display text-4xl tracking-tight sm:text-5xl">
-            {project.name}
-          </Heading>
-          <p className="mt-4 max-w-3xl leading-relaxed text-muted">{project.description}</p>
-
-          <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-            <Button as="a" variant="header-primary"
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open Live Project <ArrowIcon direction="right" />
-            </Button>
-            <Button variant="header-ghost" href="/contact">
-              Start a Project
-            </Button>
-          </div>
-
-          {project.highlight ? (
-            <div className="mt-9">
-              <span className="rounded-full border border-line bg-background/60 px-3 py-1 text-xs text-muted">
-                {project.highlight}
-              </span>
+    <StudioHero className="project-detail-hero" aria-labelledby="project-detail-title">
+      <div className="project-detail-shell project-detail-hero-inner">
+        <Link href="/work#work-projects" className="project-detail-link project-detail-back">
+          <ArrowIcon direction="left" /> Back to Our Work
+        </Link>
+        <div className="project-detail-hero-grid">
+          <div>
+            <p className="project-detail-label project-detail-category">{project.category}</p>
+            <Heading level={1} id="project-detail-title">{project.name}</Heading>
+            <p className="project-detail-summary">{project.description}</p>
+            <div className="project-detail-actions">
+              <Button as="a" variant="header-primary" href="#project-overview">
+                Explore Case Study <ArrowIcon direction="down" />
+              </Button>
+              <a className="project-detail-link" href={project.url} target="_blank" rel="noopener noreferrer">
+                {project.liveLabel ?? "Open Live Project"} <ArrowIcon /><span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </div>
-          ) : null}
+          </div>
+          <ProjectModel key={project.id} id={project.id} name={project.name} icon={project.icon} />
         </div>
       </div>
     </StudioHero>
   );
 }
 
-export function ProjectOverview({ project }: ProjectProps) {
+export function ProjectOverview({ project }: { project: ProductLink }) {
   return (
-    <section className="rounded-3xl border border-line bg-surface p-6 sm:p-7 lg:col-span-8">
-      <Heading className="text-sm font-semibold text-foreground/90">Project Overview</Heading>
-      <p className="mt-4 text-sm leading-relaxed text-muted">{project.overview ?? project.description}</p>
-      {project.image && (
-        <Image src={project.image} alt={`${project.name} website preview`} width={1120} height={700}
-          sizes="(max-width: 1023px) 90vw, 60vw" className="mt-6 h-auto w-full rounded-xl border border-line" />
+    <>
+      <section id="project-overview" className="project-detail-overview" aria-labelledby="project-overview-title">
+        <div>
+          <Heading id="project-overview-title">Project overview</Heading>
+          <p className="project-detail-summary">{project.overview ?? project.description}</p>
+        </div>
+        <dl className="project-detail-facts">
+          <div><dt>Year</dt><dd>{project.year}</dd></div>
+          {project.highlight && <div><dt>Project type</dt><dd>{project.highlight}</dd></div>}
+        </dl>
+      </section>
+      {!!project.capabilities?.length && (
+        <section aria-labelledby="project-capabilities-title">
+          <Heading id="project-capabilities-title">What the project delivers</Heading>
+          <div className="project-detail-capabilities">
+            {project.capabilities.map(({ title, description }) => (
+              <article className="project-detail-panel" key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       )}
-    </section>
+      {project.image && (
+        <figure className="project-detail-preview" aria-labelledby="project-preview-title">
+          <figcaption>
+            <Heading id="project-preview-title">Project preview</Heading>
+          </figcaption>
+          <Image src={project.image} alt={`${project.name} website homepage`} width={1120} height={700}
+            sizes="(max-width: 640px) 90vw, (max-width: 1600px) 87vw, 1440px" />
+        </figure>
+      )}
+    </>
   );
 }
 
-export function ProjectInfo({ project }: ProjectProps) {
+export function ProjectFooter({ nextProject }: { nextProject?: ProductLink }) {
   return (
-    <aside className="rounded-3xl border border-line bg-surface p-6 sm:p-7 lg:col-span-4">
-      <Heading className="text-sm font-semibold text-foreground/90">Project Info</Heading>
-      <div className="mt-5 space-y-3 text-sm text-muted">
-        <div className="flex items-center justify-between gap-3">
-          <span>Category</span>
-          <span className="text-foreground/85">{project.category}</span>
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <span>Year</span>
-          <span className="text-foreground/85">{project.year}</span>
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <span>Type</span>
-          <span className="inline-flex items-center gap-2 text-foreground/85">
-            <WorkProductIcon name={project.icon} className="[&_svg]:h-4 [&_svg]:w-4" />
-            {project.icon}
-          </span>
-        </div>
-      </div>
-      <div className="mt-8">
-        <Button as="a" variant="header-primary"
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`w-full justify-center`}
-        >
-          <span className="inline-flex items-center gap-2">
-            Visit Live Site
-            <ExternalLinkIcon className="h-4 w-4" />
-          </span>
-        </Button>
-      </div>
-    </aside>
+    <div className="project-detail-footer">
+      <section className="project-detail-panel" aria-labelledby="project-contact-title">
+        <Heading id="project-contact-title">Have a project in mind?</Heading>
+        <Button variant="header-primary" href="/contact#contact-inquiry">Start a Project <ArrowIcon /></Button>
+      </section>
+      {nextProject && (
+        <Link className="project-detail-panel project-detail-next" href={`/work/${nextProject.id}`} prefetch={false}>
+          <span className="project-detail-next-icon" aria-hidden="true"><WorkProductIcon name={nextProject.icon} /></span>
+          <span><span className="project-detail-label">Next project</span><strong>{nextProject.name}</strong></span>
+          <ArrowIcon />
+        </Link>
+      )}
+    </div>
   );
 }

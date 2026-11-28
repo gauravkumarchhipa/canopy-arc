@@ -18,7 +18,6 @@ export function ServicesHero() {
   const { eyebrow, title, titleAccent, subtitle } = servicesHero;
   return (
     <StudioHero className="services-overview-hero" aria-labelledby="services-overview-title">
-      <ServiceJourneyVisual />
       <div className="services-overview-shell services-overview-hero-inner">
         <div className="services-overview-copy">
           <p className="services-overview-label">/ {eyebrow}</p>
@@ -33,6 +32,7 @@ export function ServicesHero() {
             </a>
           </div>
         </div>
+        <ServiceJourneyVisual />
       </div>
     </StudioHero>
   );

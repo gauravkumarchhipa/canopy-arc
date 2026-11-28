@@ -1,33 +1,35 @@
-import { ProjectHero, ProjectOverview, ProjectInfo } from "./ProjectSections";
-import ArrowIcon from "../../components/ui/ArrowIcon";
-import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { workGrid } from "../../content/pages/work/grid";
-import { tw } from "../../lib/tw";
+import { ProjectHero, ProjectOverview, ProjectFooter } from "./ProjectSections";
+import "./project-detail.css";
 
-export default async function WorkDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+type Props = { params: Promise<{ id: string }> };
+
+export function generateStaticParams() {
+  return workGrid.projects.map(({ id }) => ({ id }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const project = workGrid.projects.find((p) => p.id === id);
-  if (!project) notFound();
+  const project = workGrid.projects.find((entry) => entry.id === id);
+  return project ? { title: `${project.name} | Canopy Arc`, description: project.description } : {};
+}
+
+export default async function WorkDetailPage({ params }: Props) {
+  const { id } = await params;
+  const index = workGrid.projects.findIndex((entry) => entry.id === id);
+  if (index < 0) notFound();
+
+  const project = workGrid.projects[index];
+  const nextProject = workGrid.projects[(index + 1) % workGrid.projects.length];
 
   return (
-    <div className={tw.pageShell}>
-      <div className="mx-auto max-w-350 px-6 lg:px-10">
-        <Link href="/work" className="text-sm text-muted hover:text-foreground">
-          <ArrowIcon direction="left" /> Back to Our Work
-        </Link>
-
-        <ProjectHero project={project} />
-
-        <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:gap-8">
-          <ProjectOverview project={project} />
-
-          <ProjectInfo project={project} />
-        </div>
+    <div className="project-detail">
+      <ProjectHero project={project} />
+      <div className="project-detail-shell project-detail-body">
+        <ProjectOverview project={project} />
+        <ProjectFooter nextProject={nextProject.id === id ? undefined : nextProject} />
       </div>
     </div>
   );

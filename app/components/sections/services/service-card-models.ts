@@ -1,7 +1,8 @@
 import * as THREE from "three";
 import { buildCardModel, type ModelBuilder, type ModelParts as Model, type Position } from "../../three/card-model-geometry";
+import { studioFinishes } from "../../three/studio-finishes";
 
-function browsers({ group, box, ball, metal, glass, glow }: Model) {
+function browsers({ group, box, ball, metal, glass, glow, darkMetal }: Model, showCode = false) {
   for (const [x, y, z] of [[0.57, -0.43, -0.43], [0.28, -0.2, -0.05], [-0.12, 0.14, 0.38]]) {
     const panel = new THREE.Group();
     panel.position.set(x, y, z);
@@ -10,11 +11,21 @@ function browsers({ group, box, ball, metal, glass, glow }: Model) {
     box([1.97, 1.29, 0.035], [0, 0, 0.058], glass, 0.085, panel);
     box([1.93, 0.012, 0.015], [0, 0.39, 0.081], metal, 0.008, panel);
     for (const offset of [0, 0.15, 0.3]) ball(0.038, [-0.83 + offset, 0.51, 0.085], glow, panel);
+
+    if (showCode && z > 0) {
+      for (const side of [-1, 1]) {
+        for (const direction of [-1, 1]) {
+          const stroke = box([0.24, 0.044, 0.055], [side * 0.31, direction * 0.07 - 0.12, 0.102], darkMetal, 0.02, panel);
+          stroke.rotation.z = -side * direction * 0.67;
+        }
+      }
+      box([0.04, 0.44, 0.05], [0, -0.12, 0.104], glow, 0.019, panel).rotation.z = -0.32;
+    }
   }
   group.rotation.set(0.09, -0.31, 0.13);
 }
 
-function phones({ group, box, metal, glass, darkMetal }: Model) {
+function phones({ group, box, ball, metal, glass, darkMetal, glow }: Model, screen?: "alerts" | "capture") {
   box([1.01, 1.95, 0.13], [-0.53, -0.12, -0.3], metal, 0.13).rotation.z = -0.04;
   const phone = new THREE.Group();
   phone.position.set(0.22, 0.02, 0.25);
@@ -24,6 +35,26 @@ function phones({ group, box, metal, glass, darkMetal }: Model) {
   box([1.015, 2.04, 0.055], [0, 0, 0.089], glass, 0.14, phone);
   box([0.23, 0.045, 0.016], [0, 0.9, 0.12], darkMetal, 0.02, phone);
   box([0.03, 0.27, 0.05], [0.55, 0.42, 0], metal, 0.014, phone);
+
+  if (screen === "alerts") {
+    for (const y of [0.43, 0.04, -0.35]) {
+      box([0.84, 0.29, 0.07], [0, y, 0.151], metal, 0.05, phone);
+      ball(0.052, [-0.28, y, 0.203], glow, phone);
+      box([0.37, 0.033, 0.032], [0.025, y + 0.038, 0.2], darkMetal, 0.012, phone);
+      box([0.23, 0.025, 0.03], [-0.045, y - 0.045, 0.2], darkMetal, 0.012, phone);
+    }
+  }
+
+  if (screen === "capture") {
+    box([0.86, 1.03, 0.06], [0, 0.14, 0.142], darkMetal, 0.06, phone);
+    for (const x of [-0.27, 0.27]) {
+      for (const y of [-0.16, 0.46]) {
+        box([0.14, 0.028, 0.026], [x, y, 0.183], metal, 0.012, phone);
+        box([0.028, 0.14, 0.026], [x * 1.22, y > 0 ? y - 0.055 : y + 0.055, 0.183], metal, 0.012, phone);
+      }
+    }
+    ball(0.095, [0, -0.65, 0.149], glow, phone);
+  }
 }
 
 function geodesic({ group, wire, glow, geometries, add }: Model) {
@@ -213,4 +244,68 @@ const builders = new Map<string, ModelBuilder>([
 export function buildServiceCardModel(id: string) {
   const builder = builders.get(id);
   return builder ? buildCardModel(builder) : null;
+}
+
+function workstation(model: Model, variant: "pipeline" | "documents") {
+  const { box, group, glass, darkMetal, glow } = model;
+  box([2.48, 1.64, 0.16], [0.26, -0.22, -0.36], darkMetal);
+  box([2.48, 1.64, 0.15], [-0.18, 0.12, 0], glass);
+  box([2.31, 0.035, 0.045], [-0.18, 0.55, 0.095], darkMetal, 0.015);
+  for (const x of [-1.16, -1.03, -0.9]) {
+    model.ball(0.038, [x, 0.72, 0.1], glow);
+  }
+  if (variant === "pipeline") {
+    for (const [index, x] of [-0.91, -0.18, 0.55].entries()) {
+      const y = 0.29 - index * 0.075;
+      box([0.54, 0.045, 0.06], [x, y, 0.12], glow, 0.02);
+      for (const offset of [0.2, 0.43]) {
+        box([0.56, 0.15, 0.13], [x, y - offset, 0.16], model.metal, 0.05);
+      }
+    }
+  } else {
+    for (const y of [0.27, 0.03, -0.2]) {
+      box([1.3, 0.045, 0.055], [-0.47, y, 0.12], model.metal, 0.02);
+    }
+    box([0.77, 0.99, 0.13], [0.67, -0.29, 0.28], model.metal, 0.075).rotation.z = 0.12;
+    for (const y of [-0.12, -0.3, -0.46]) {
+      box([0.43, 0.035, 0.025], [0.67, y, 0.36], darkMetal, 0.012).rotation.z = 0.12;
+    }
+  }
+  group.rotation.set(0.08, -0.34, 0.13);
+}
+
+const projectBuilders = new Map<string, ModelBuilder>([
+  ["web-development", (model) => browsers(model, true)],
+  ["portfolio", browsers],
+  ["pipeline", (model) => workstation(model, "pipeline")],
+  ["documents", (model) => workstation(model, "documents")],
+  ["mobile-alerts", (model) => phones(model, "alerts")],
+  ["mobile-capture", (model) => phones(model, "capture")],
+]);
+
+export function buildServiceDetailModel(id: string) {
+  const builder = projectBuilders.get(id) ?? builders.get(id);
+  if (!builder) return null;
+
+  let updateFinish: ((dark: boolean) => void) | undefined;
+  let darkTheme: boolean | undefined;
+  const model = buildCardModel((parts) => {
+    builder(parts);
+    updateFinish = (dark) => {
+      if (darkTheme === dark) return;
+      darkTheme = dark;
+      const finish = dark ? studioFinishes.dark : studioFinishes.light;
+      parts.metal.color.set(finish.metal);
+      parts.glass.color.set(finish.glass);
+      parts.glass.opacity = dark ? 0.91 : 0.82;
+      parts.glass.emissive.set(finish.rim);
+      parts.glass.emissiveIntensity = dark ? 0.2 : 0;
+      parts.darkMetal.color.set(finish.ribbon);
+      parts.glow.color.set(finish.rim);
+      parts.glow.emissive.set(finish.bronze);
+      parts.glow.emissiveIntensity = 0.55;
+      parts.wire.color.set(finish.bronze);
+    };
+  });
+  return { ...model, setDarkTheme: updateFinish };
 }

@@ -1,96 +1,53 @@
 import Heading from "../../../ui/Heading";
 import type { Service } from "../../../../content/pages/services/services";
-import GlowHoverCard from "../../../ui/GlowHoverCard";
 import CheckIcon from "./CheckIcon";
-import {
-  detailCheckIconHover,
-  detailCheckItemHover,
-  detailDeliverablesBox,
-  detailDeliverablesLabel,
-  detailPanelGlow,
-  detailSectionSubtitle,
-  detailSectionTitle,
-  detailStudyClient,
-  detailStudyColumnLabel,
-  detailStudyColumnText,
-  detailStudyDesc,
-  detailStudyEyebrow,
-  detailStudyTitle,
-  detailStudyYear,
-  detailTagHover,
-} from "./service-detail-styles";
 
-type Props = {
-  service: Service;
-};
+export default function ServiceCaseStudyBreakdowns({ service }: { service: Service }) {
+  if (!service.caseStudies.length) return null;
 
-export default function ServiceCaseStudyBreakdowns({ service }: Props) {
   return (
-    <section className="mt-12">
-      <Heading className={detailSectionTitle}>Detailed Project Breakdowns</Heading>
-      <p className={detailSectionSubtitle}>
-        Full challenge, solution, outcome, and deliverables for every case study.
-      </p>
+    <section aria-labelledby="project-breakdowns-title">
+      <Heading id="project-breakdowns-title">Detailed project breakdowns</Heading>
+      <p className="service-detail-section-intro">The challenge, solution, outcome, and deliverables for each project.</p>
 
-      <div className="mt-6 space-y-5 overflow-visible p-1">
-        {service.caseStudies.map((study, index) => (
-          <GlowHoverCard
-            key={study.id}
-            id={`study-${study.id}`}
-            className={`${detailPanelGlow} scroll-mt-32`}
-          >
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <p className={detailStudyEyebrow}>
-                Case Study {String(index + 1).padStart(2, "0")}
-              </p>
-              {study.year ? <span className={detailStudyYear}>{study.year}</span> : null}
-            </div>
-
-            <h3 className={detailStudyTitle}>{study.title}</h3>
-            {study.client ? <p className={detailStudyClient}>{study.client}</p> : null}
-            <p className={detailStudyDesc}>{study.description}</p>
-
-            <div className="mt-6 grid gap-5 lg:grid-cols-3">
-              <div>
-                <p className={detailStudyColumnLabel}>Challenge</p>
-                <p className={detailStudyColumnText}>{study.challenge}</p>
+      <div className="service-detail-studies">
+        {service.caseStudies.map((study) => (
+          <article key={study.id} id={`study-${study.id}`} className="service-detail-panel service-detail-study">
+            <header>
+              <div className="service-detail-study-meta">
+                {study.client && <p className="service-detail-eyebrow">{study.client}</p>}
+                <p className="service-detail-muted">{[study.year, study.duration].filter(Boolean).join(" · ")}</p>
               </div>
-              <div>
-                <p className={detailStudyColumnLabel}>Solution</p>
-                <p className={detailStudyColumnText}>{study.solution}</p>
-              </div>
-              <div>
-                <p className={detailStudyColumnLabel}>Outcome</p>
-                <p className={detailStudyColumnText}>{study.outcome}</p>
-              </div>
-            </div>
-
-            {study.technologies.length > 0 ? (
-              <div className="mt-5 flex flex-wrap gap-2">
-                {study.technologies.map((tech) => (
-                  <span key={tech} className={detailTagHover}>
-                    {tech}
-                  </span>
+              <h3>{study.title}</h3>
+              <p className="service-detail-muted mt-2">{study.description}</p>
+            </header>
+            <dl className="service-detail-study-details">
+              {([["Challenge", study.challenge], ["Solution", study.solution], ["Outcome", study.outcome]] as const)
+                .map(([label, content]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd className="service-detail-muted">{content}</dd>
+                  </div>
                 ))}
-              </div>
-            ) : null}
-
-            {study.deliverables.length > 0 ? (
-              <div className={detailDeliverablesBox}>
-                <p className={detailDeliverablesLabel}>Deliverables</p>
-                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {study.deliverables.map((item) => (
-                    <li key={item} className={detailCheckItemHover}>
-                      <span className={detailCheckIconHover}>
-                        <CheckIcon />
-                      </span>
-                      <span>{item}</span>
-                    </li>
+            </dl>
+            {study.technologies.length > 0 && (
+              <ul className="service-detail-tags" aria-label="Project technologies">
+                {[...new Set(study.technologies)].map((tech) => (
+                  <li className="service-detail-tag" key={tech}>{tech}</li>
+                ))}
+              </ul>
+            )}
+            {study.deliverables.length > 0 && (
+              <div className="service-detail-deliverables">
+                <h4>Deliverables</h4>
+                <ul className="service-detail-checklist">
+                  {[...new Set(study.deliverables)].map((item) => (
+                    <li key={item}><CheckIcon /><span>{item}</span></li>
                   ))}
                 </ul>
               </div>
-            ) : null}
-          </GlowHoverCard>
+            )}
+          </article>
         ))}
       </div>
     </section>

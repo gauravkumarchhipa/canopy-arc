@@ -73,7 +73,10 @@ export default function MobileMenu({ open, onClose, contactEmail }: Props) {
 
           <nav className="relative flex flex-col gap-1 flex-1">
             {NAV.map((item, i) => {
-              const active = pathname === item.href;
+              const current = pathname === item.href;
+              const active = current || (
+                ["/services", "/team", "/work"].includes(item.href) && pathname.startsWith(`${item.href}/`)
+              );
               return (
                 <div
                   key={item.href}
@@ -84,6 +87,7 @@ export default function MobileMenu({ open, onClose, contactEmail }: Props) {
                 >
                   <Link
                     href={item.href}
+                    aria-current={current ? "page" : active ? "location" : undefined}
                     onClick={onClose}
                     className="group flex items-baseline justify-between py-4"
                   >

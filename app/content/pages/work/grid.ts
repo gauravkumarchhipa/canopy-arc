@@ -11,6 +11,8 @@ export type ProductLink = {
   highlight?: string;
   overview?: string;
   image?: string;
+  capabilities?: { title: string; description: string }[];
+  liveLabel?: string;
 };
 
 export const productLinks = products as ProductLink[];

@@ -44,14 +44,12 @@ export const SERVICE_WHY_CHOOSE = [
   "Fixed-price or time-and-materials engagement",
 ] as const;
 
-export const SERVICE_HERO_STATS = [
+export const SERVICE_STATS = [
   { icon: "rocket", value: homeImpact.featured.value, label: "Projects Delivered" },
   { icon: "users", value: companyFigure("Expert Developers"), label: "Expert Developers" },
   { icon: "shield", value: companyFigure("Client Satisfaction"), label: "Client Satisfaction" },
   { icon: "clock", value: companyFigure("Years of Excellence"), label: "Years Experience" },
 ] as const;
-
-export const SERVICE_BOTTOM_STATS = SERVICE_HERO_STATS;
 
 export const DEFAULT_INDUSTRIES = [
   "SaaS & Software",
@@ -67,6 +65,7 @@ export const TECH_CATEGORIES = [
   { key: "backend", label: "Backend" },
   { key: "database", label: "Database" },
   { key: "cloud", label: "Cloud & DevOps" },
+  { key: "other", label: "Tools & platforms" },
 ] as const;
 
 const TECH_BUCKETS: Record<string, string[]> = {
@@ -126,18 +125,20 @@ export function bucketTechnologies(technologies: string[]) {
     backend: [],
     database: [],
     cloud: [],
+    other: [],
   };
 
   for (const tech of technologies) {
+    const name = tech.toLowerCase().replace(/\s+v?\d+(?:\.\d+)*$/, "");
     let placed = false;
     for (const [key, list] of Object.entries(TECH_BUCKETS)) {
-      if (list.some((item) => item.toLowerCase() === tech.toLowerCase())) {
+      if (list.some((item) => item.toLowerCase() === name)) {
         buckets[key].push(tech);
         placed = true;
         break;
       }
     }
-    if (!placed) buckets.backend.push(tech);
+    if (!placed) buckets.other.push(tech);
   }
 
   return TECH_CATEGORIES.map(({ key, label }) => ({

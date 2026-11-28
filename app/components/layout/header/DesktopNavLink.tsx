@@ -4,12 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function DesktopNavLink({ href, label }: { href: string; label: string }) {
-  const active = usePathname() === href;
+  const pathname = usePathname();
+  const current = pathname === href;
+  const active = current || (["/services", "/team", "/work"].includes(href) && pathname.startsWith(`${href}/`));
 
   return (
     <Link
       href={href}
-      aria-current={active ? "page" : undefined}
+      aria-current={current ? "page" : active ? "location" : undefined}
       className={`relative px-3.5 py-2 text-sm font-medium tracking-tight transition-colors ${
         active
           ? "text-foreground"

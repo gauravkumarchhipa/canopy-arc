@@ -59,7 +59,6 @@ export default function CookiesPage() {
       titleAccent="browser storage."
       summary="See what the site saves on your device, what each item is for, and how to clear it."
       visual={<SculptureVisual variant="cookies" compact />}
-      fullHero
       sections={sections}
       contactTitle="Questions about browser storage?"
       contactBody="Contact Canopy Arc for details about cookies or storage used by this website."

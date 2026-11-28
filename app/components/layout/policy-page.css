@@ -18,7 +18,8 @@
 
 .policy-hero-inner {
   display: grid;
-  min-height: clamp(460px, 65svh, 650px);
+  min-height: 100vh;
+  min-height: 100svh;
   grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
   align-items: center;
   column-gap: clamp(18px, 4vw, 65px);
@@ -83,7 +84,7 @@
 .policy-copy .policy-primary { margin-top: 22px; }
 
 .policy-hero .sculpture-stage {
-  height: clamp(250px, 41svh, 415px);
+  height: clamp(250px, 63svh, 625px);
   border-radius: 12px;
 }
 
@@ -179,23 +180,22 @@
 
 .policy-page .policy-primary:focus-visible { outline-color: var(--studio-page-ink); }
 
-@media (max-width: 760px) {
-  .policy-page { --policy-gutter: 22px; }
-  .policy-hero-inner, .policy-layout { grid-template-columns: minmax(0, 1fr); }
-  .policy-hero-inner { min-height: 0; row-gap: 8px; padding-bottom: 12px; }
+@media (max-width: 900px) {
+  .policy-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    row-gap: var(--studio-mobile-gap);
+    padding-block: var(--studio-mobile-top) var(--studio-mobile-bottom);
+  }
   .policy-copy h1 { font-size: clamp(2.2rem, 7.4vw, 3.4rem); }
-  .policy-hero .sculpture-stage { height: clamp(188px, 55vw, 290px); }
-  .policy-contents { position: static; }
-  .policy-contents ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
-  html[data-theme="light"] .studio-hero.policy-hero > .story-studio::before { inset: 0; background-position: 72% 72%; }
-}
-.policy-hero-full .policy-hero-inner {
-  min-height: 100vh;
-  min-height: 100svh;
+  .policy-hero .sculpture-stage { height: clamp(190px, 61vw, 330px); }
 }
 
-.policy-hero-full .sculpture-stage {
-  height: clamp(250px, 63svh, 625px);
+@media (max-width: 760px) {
+  .policy-page { --policy-gutter: 22px; }
+  .policy-layout { grid-template-columns: minmax(0, 1fr); }
+  .policy-contents { position: static; }
+  .policy-contents ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
 }
 
 .policy-document p a,
@@ -233,9 +233,4 @@
   font-size: 0.9rem;
   line-height: 1.55;
   overflow-wrap: anywhere;
-}
-
-@media (max-width: 760px) {
-  .policy-hero-full .policy-hero-inner { align-content: center; }
-  .policy-hero-full .sculpture-stage { height: clamp(190px, 61vw, 330px); }
 }

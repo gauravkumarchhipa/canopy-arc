@@ -1,67 +1,97 @@
-import { MemberSidebar, MemberHero, MemberOverview, MemberTimeline, MemberProjects } from "./TeamMemberSections";
-import Heading from "../../components/ui/Heading";
-import StudioHero from "../../components/layout/StudioHero";
-import ArrowIcon from "../../components/ui/ArrowIcon";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import StudioHero from "../../components/layout/StudioHero";
+import ArrowIcon from "../../components/ui/ArrowIcon";
+import Button from "../../components/ui/Button";
+import Heading from "../../components/ui/Heading";
 import { teamGrid } from "../../content/pages/team/grid";
-import { tw } from "../../lib/tw";
+import { teamProfiles } from "../../content/pages/team/profiles";
+import { MemberDetails, MemberTags, RelatedMembers } from "./TeamMemberSections";
+import "./team-profile.css";
 
-export default async function TeamMemberPage({
-  params
-}: {
-  params: Promise<{ id: string }>;
-}) {
+type Props = { params: Promise<{ id: string }> };
+
+export function generateStaticParams() {
+  return teamGrid.members.map(({ id }) => ({ id }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const member = teamGrid.members.find((m) => m.id === id);
+  const member = teamGrid.members.find((entry) => entry.id === id);
+  if (!member) return {};
 
+  return {
+    title: `${member.name} | Canopy Arc`,
+    description: teamProfiles[id]?.introduction ?? `${member.name}, ${member.role} at Canopy Arc.`,
+  };
+}
+
+export default async function TeamMemberPage({ params }: Props) {
+  const { id } = await params;
+  const member = teamGrid.members.find((entry) => entry.id === id);
   if (!member) notFound();
 
-  const details = member.details;
-
-  if (!details) {
-    return (
-      <div className={`${tw.pageShell} mx-auto max-w-350 px-6 lg:px-10`}>
-        <Link href="/team" className="text-sm text-muted hover:text-foreground">
-          <ArrowIcon direction="left" /> Back to Team
-        </Link>
-        <StudioHero className="mt-6">
-          <Heading level={1} className="font-display text-4xl tracking-tight">
-            {member.name}
-          </Heading>
-          <p className="mt-2 text-muted">{member.role}</p>
-        </StudioHero>
-        <p className="mt-8 text-muted">
-          Detailed profile coming soon.
-        </p>
-      </div>
-    );
-  }
+  const profile = teamProfiles[id];
+  const colleagues = teamGrid.members.filter((entry) => entry.id !== id);
+  const related = [
+    ...colleagues.filter((entry) => entry.group === member.group),
+    ...colleagues.filter((entry) => entry.group !== member.group),
+  ].slice(0, 3);
 
   return (
-    <div className={tw.pageShell}>
-      <div className="mx-auto max-w-350 px-6 lg:px-10">
-        <Link href="/team" className="text-sm text-muted hover:text-foreground">
-          <ArrowIcon direction="left" /> Back to Team
-        </Link>
+    <div className="team-profile">
+      <StudioHero className="team-profile-hero" aria-labelledby="team-profile-name">
+        <div className="team-profile-shell team-profile-hero-inner">
+          <Link href="/team#team-directory" className="team-profile-back">
+            <ArrowIcon direction="left" /> Back to Team
+          </Link>
 
-        <div className="mt-6 grid lg:grid-cols-12 gap-6 lg:gap-8">
-          {/* Left card */}
-          <MemberSidebar member={member} details={details} />
+          <div className="team-profile-hero-grid">
+            <div>
+              <p className="team-profile-label team-profile-discipline">{member.group}</p>
+              <Heading level={1} id="team-profile-name">{member.name}</Heading>
+              <p className="team-profile-role">{member.role}</p>
+              {profile && <p className="team-profile-intro">{profile.introduction}</p>}
+              <div className="team-profile-actions">
+                <Button variant="header-primary" href="/contact#contact-inquiry">
+                  Contact Canopy Arc <ArrowIcon />
+                </Button>
+                <a href="#member-focus" className="team-profile-text-link">
+                  Explore expertise <ArrowIcon direction="down" />
+                </a>
+              </div>
+            </div>
 
-          {/* Main */}
-          <main className="lg:col-span-8 space-y-6">
-            <MemberHero member={member} details={details} />
-
-            <MemberOverview details={details} />
-
-            <MemberTimeline details={details} />
-
-            <MemberProjects details={details} />
-          </main>
+            <div className="team-profile-portrait" aria-hidden="true">
+              <span className="team-profile-monogram">{member.avatar}</span>
+            </div>
+          </div>
         </div>
+      </StudioHero>
+
+      <div className="team-profile-shell team-profile-body">
+        <section className="team-profile-focus" id="member-focus" aria-labelledby="member-focus-title">
+          <div>
+            <Heading id="member-focus-title">Areas of focus</Heading>
+            {member.details?.overview && <p className="team-profile-muted team-profile-overview">{member.details.overview}</p>}
+            <MemberTags items={member.tags} />
+          </div>
+          {profile && (
+            <dl className="team-profile-focus-list">
+              {profile.focus.map(({ label, description }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd className="team-profile-muted">{description}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </section>
+
+        {member.details && <MemberDetails details={member.details} />}
+        {related.length > 0 && <RelatedMembers members={related} />}
       </div>
     </div>
   );
 }
-

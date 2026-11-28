@@ -401,12 +401,12 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .work-overview-hero-inner {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
-    gap: 6px;
-    padding-block: 96px 24px;
+    gap: var(--studio-mobile-gap);
+    padding-block: var(--studio-mobile-top) var(--studio-mobile-bottom);
   }
   .work-overview-hero-copy { width: min(100%, 510px); }
   .work-hero-model { margin-inline: calc(var(--work-gutter) * -0.5); }

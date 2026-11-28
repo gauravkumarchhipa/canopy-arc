@@ -2,7 +2,28 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { studioFinishes } from "./studio-finishes";
 
-export type SculptureVariant = "security" | "team" | "about" | "cookies" | "terms";
+export type SculptureVariant = "security" | "team" | "about" | "cookies" | "terms" | "blog";
+
+function journalPoint(side: number, u: number, v: number, depth: number) {
+  const arch = Math.sin(Math.PI * u);
+  return new THREE.Vector3(
+    side * (0.035 + 1.52 * u),
+    (v - 0.5) * 2.10 + 0.11 * arch - 0.09 * u,
+    depth + 0.37 * arch + 0.20 * u,
+  );
+}
+
+function journalPage(side: number, depth: number) {
+  const page = new THREE.PlaneGeometry(1, 1, 28, 8);
+  const vertices = page.attributes.position;
+  const uv = page.attributes.uv;
+  for (let vertex = 0; vertex < vertices.count; vertex++) {
+    const point = journalPoint(side, uv.getX(vertex), uv.getY(vertex), depth);
+    vertices.setXYZ(vertex, point.x, point.y, point.z);
+  }
+  page.computeVertexNormals();
+  return page;
+}
 
 function makeShieldOutline() {
   const shield = new THREE.Shape();
@@ -256,6 +277,41 @@ export function buildSculpture(variant: SculptureVariant) {
       new THREE.Vector3(0.91, -0.57, 0.55),
     ], 0.023, halo);
     group.rotation.set(0.16, -0.37, -0.13);
+  } else if (variant === "blog") {
+    ceramic.side = silver.side = graphite.side = THREE.DoubleSide;
+    for (const side of [-1, 1]) {
+      add(journalPage(side, -0.24), graphite).scale.set(1.035, 1.065, 1);
+      for (const depth of [-0.17, -0.12, -0.07]) add(journalPage(side, depth), silver);
+      add(journalPage(side, 0), ceramic);
+
+      const pageEdge = new THREE.CurvePath<THREE.Vector3>();
+      const corners = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]] as const;
+      for (let index = 1; index < corners.length; index++) {
+        const [u0, v0] = corners[index - 1];
+        const [u1, v1] = corners[index];
+        const points = Array.from({ length: 9 }, (_, step) => {
+          const t = step / 8;
+          return journalPoint(side, THREE.MathUtils.lerp(u0, u1, t), THREE.MathUtils.lerp(v0, v1, t), 0.014);
+        });
+        pageEdge.add(new THREE.CatmullRomCurve3(points));
+      }
+      add(new THREE.TubeGeometry(pageEdge, 80, 0.016, 6, true), silver);
+
+      for (const [index, length] of [0.53, 0.66, 0.57, 0.43].entries()) {
+        const trace = Array.from({ length: 9 }, (_, step) => journalPoint(side, 0.20 + length * step / 8, 0.72 - index * 0.127, 0.025));
+        tube(trace, index === 0 ? 0.022 : 0.012, index === 0 ? halo : line);
+      }
+    }
+    add(new RoundedBoxGeometry(0.15, 2.13, 0.24, 4, 0.07), silver, [0, 0, -0.12]);
+    const bookmark = new THREE.Shape();
+    bookmark.moveTo(-0.06, 0.18);
+    bookmark.lineTo(0.06, 0.18);
+    bookmark.lineTo(0.06, -0.38);
+    bookmark.lineTo(0, -0.29);
+    bookmark.lineTo(-0.06, -0.38);
+    bookmark.closePath();
+    add(new THREE.ExtrudeGeometry(bookmark, { depth: 0.022, bevelEnabled: false }), halo, [0.15, -0.99, 0.12]);
+    group.rotation.set(0.12, -0.38, -0.09);
   } else {
     const sheet = new RoundedBoxGeometry(2.18, 2.82, 0.17, 4, 0.08);
     add(sheet, silver, [0.48, 0.07, -0.37]).rotation.z = -0.17;

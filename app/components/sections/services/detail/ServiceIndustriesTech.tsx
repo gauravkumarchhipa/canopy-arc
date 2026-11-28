@@ -1,55 +1,41 @@
 import Heading from "../../../ui/Heading";
-import GlowHoverCard from "../../../ui/GlowHoverCard";
-import ImpactIcon from "../../home/impact/ImpactIcon";
-import {
-  detailIndustryIcon,
-  detailIndustryItem,
-  detailIndustryLabel,
-  detailPanelGlow,
-  detailSectionTitleHover,
-  detailTagHover,
-  detailTechGroupLabel,
-} from "./service-detail-styles";
 
 type Props = {
-  industries: string[];
+  clients: string[];
   techGroups: { label: string; items: string[] }[];
 };
 
-export default function ServiceIndustriesTech({ industries, techGroups }: Props) {
-  return (
-    <section className="mt-8 grid gap-5 overflow-visible p-1 lg:grid-cols-2">
-      <GlowHoverCard className={detailPanelGlow}>
-        <Heading className={detailSectionTitleHover}>Industries We Serve</Heading>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {industries.map((industry) => (
-            <div key={industry} className={detailIndustryItem}>
-              <span className={detailIndustryIcon}>
-                <ImpactIcon name="globe" />
-              </span>
-              <span className={detailIndustryLabel}>{industry}</span>
-            </div>
-          ))}
-        </div>
-      </GlowHoverCard>
+export default function ServiceIndustriesTech({ clients, techGroups }: Props) {
+  if (!clients.length && !techGroups.length) return null;
 
-      <GlowHoverCard className={detailPanelGlow}>
-        <Heading className={detailSectionTitleHover}>Technology We Work With</Heading>
-        <div className="mt-6 space-y-5">
-          {techGroups.map((group) => (
-            <div key={group.label}>
-              <p className={detailTechGroupLabel}>{group.label}</p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                {group.items.map((tech) => (
-                  <span key={tech} className={detailTagHover}>
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+  return (
+    <section className="service-detail-resources" aria-label="Clients and technologies">
+      {clients.length > 0 && (
+        <div className="service-detail-panel">
+          <Heading>Featured clients</Heading>
+          <ul className="service-detail-clients">
+            {clients.map((client) => <li key={client}>{client}</li>)}
+          </ul>
         </div>
-      </GlowHoverCard>
+      )}
+
+      {techGroups.length > 0 && (
+        <div className="service-detail-panel">
+          <Heading>Technology we work with</Heading>
+          <div className="service-detail-tech">
+            {techGroups.map((group) => (
+              <div key={group.label}>
+                <h3 className="service-detail-eyebrow">{group.label}</h3>
+                <ul className="service-detail-tags mt-2">
+                  {group.items.map((tech) => (
+                    <li className="service-detail-tag" key={tech}>{tech}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

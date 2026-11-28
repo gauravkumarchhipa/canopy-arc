@@ -7,7 +7,7 @@ type Props = {
 
 export default function ServiceBreadcrumb({ serviceName }: Props) {
   return (
-    <nav className="flex flex-wrap items-center gap-2 text-sm text-muted">
+    <nav aria-label="Breadcrumb" className="service-detail-breadcrumb">
       <Link href="/" className="transition-colors hover:text-foreground">
         Home
       </Link>
@@ -16,7 +16,7 @@ export default function ServiceBreadcrumb({ serviceName }: Props) {
         Services
       </Link>
       <span aria-hidden><ArrowIcon direction="chevron-right" /></span>
-      <span className="text-foreground">{serviceName}</span>
+      <span aria-current="page">{serviceName}</span>
     </nav>
   );
 }

@@ -54,7 +54,6 @@ export default function TermsPage() {
       titleAccent="Fair terms."
       summary="What to expect when you use the Canopy Arc website, get in touch, or discuss a project with us."
       visual={<SculptureVisual variant="terms" compact />}
-      fullHero
       sections={sections}
       contactTitle="Questions about these terms?"
       contactBody="Contact Canopy Arc for clarification about using the website or starting a project."

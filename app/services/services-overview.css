@@ -133,6 +133,7 @@ body:has(.services-overview) {
 }
 
 .services-journey-visual[data-live] {
+  pointer-events: auto;
   cursor: grab;
   touch-action: pan-y;
 }
@@ -436,16 +437,28 @@ body:has(.services-overview) {
   .services-overview-copy { width: 43%; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .services-overview { --services-gutter: 22px; }
-  .services-overview-hero { --services-hero-art-height: clamp(160px, min(58vw, 36svh), 320px); }
   .services-overview-hero-inner {
-    padding-block: clamp(82px, 12svh, 110px) calc(var(--services-hero-art-height) + 18px);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: var(--studio-mobile-gap);
+    padding-block: var(--studio-mobile-top) var(--studio-mobile-bottom);
   }
   .services-overview-copy { width: min(100%, 470px); }
   .services-overview h1 { font-size: clamp(2rem, 7vw, 3.25rem); }
-  .services-journey-visual { inset: auto 0 0; height: var(--services-hero-art-height); }
+  .services-journey-visual {
+    position: relative;
+    z-index: auto;
+    inset: auto;
+    height: clamp(158px, min(47vw, 36svh), 325px);
+    margin-inline: calc(var(--services-gutter) * -0.5);
+  }
   .services-journey-canvas { mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+}
+
+@media (max-width: 760px) {
   .services-overview-directory {
     grid-template-areas: "journey" "catalog";
     grid-template-columns: minmax(0, 1fr);

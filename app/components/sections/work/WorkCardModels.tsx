@@ -7,12 +7,18 @@ const workLighting = {
   dark: { exposure: 1.09, key: 2.4, rim: 2.85, rimColor: "#e4e4dc", fill: 0.94 },
 } satisfies Record<"light" | "dark", CardLighting>;
 
-export default function WorkCardModels({ gridRef }: { gridRef: RefObject<HTMLDivElement | null> }) {
+export default function WorkCardModels({
+  gridRef,
+  instructionsId = "work-card-model-instructions",
+}: {
+  gridRef: RefObject<HTMLDivElement | null>;
+  instructionsId?: string;
+}) {
   return (
     <CardModels
       gridRef={gridRef}
       buildModel={buildWorkCardModel}
-      instructionsId="work-card-model-instructions"
+      instructionsId={instructionsId}
       lighting={workLighting}
     />
   );

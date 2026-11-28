@@ -1,89 +1,56 @@
+import Link from "next/link";
 import Heading from "../../../ui/Heading";
 import ArrowIcon from "../../../ui/ArrowIcon";
-import Link from "next/link";
-import ProjectArtwork from "../../../ProjectArtwork";
-import type {
-  CaseStudy,
-  Service,
-} from "../../../../content/pages/services/services";
-import {
-  detailCaseBodyGlow,
-  detailCaseBodyGradient,
-  detailCaseBodyPattern,
-  detailCaseCardShell,
-  detailCaseDescHover,
-  detailCaseLinkHover,
-  detailCaseTechTagHover,
-  detailCaseTitleHover,
-  detailSectionSubtitle,
-  detailSectionTitle,
-} from "./service-detail-styles";
+import type { Service } from "../../../../content/pages/services/services";
+import ServiceModelPreview from "./ServiceModelPreview";
+import { getProjectModel } from "./service-detail-utils";
 
 type Props = {
   service: Service;
-  featuredStudies: CaseStudy[];
+  iconName: string;
 };
 
-export default function ServiceFeaturedCaseStudies({
-  service,
-  featuredStudies,
-}: Props) {
+export default function ServiceFeaturedCaseStudies({ service, iconName }: Props) {
+  if (!service.caseStudies.length) return null;
+
   return (
-    <section id="case-studies" className="case-studies-section scroll-mt-32">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <section id="case-studies" aria-labelledby="featured-studies-title">
+      <div className="service-detail-section-header">
         <div>
-          <Heading className={detailSectionTitle}>Featured Case Studies</Heading>
-          <p className={detailSectionSubtitle}>
-            {service.caseStudies.length} detailed project case studies with full
-            explanations, tech stacks, and deliverables.
-          </p>
+          <Heading id="featured-studies-title">Featured case studies</Heading>
+          <p className="service-detail-section-intro">See what we built and the results it delivered.</p>
         </div>
-        <Link
-          href="/work"
-          className="text-sm font-medium text-accent transition-colors hover:text-foreground"
-        >
-          View All Projects <ArrowIcon direction="right" />
+        <Link href="/work" className="service-detail-link">
+          View All Projects <ArrowIcon />
         </Link>
       </div>
 
-      <div className="case-study-grid">
-        {featuredStudies.map((study, index) => (
-          <article
-            key={study.id}
-            className={`${detailCaseCardShell} case-study-card`}
-            data-motion="card"
-          >
-            <Link
-              href={`#study-${study.id}`}
-              tabIndex={-1}
-              aria-hidden="true"
-              className="case-artwork-link"
-            >
-              <ProjectArtwork
-                title={study.title}
-                category={service.category}
-                index={index}
-                technologies={study.technologies}
-              />
-            </Link>
-            <div className={detailCaseBodyGlow}>
-              <div className={detailCaseBodyGradient} aria-hidden />
-              <div className={detailCaseBodyPattern} aria-hidden />
-              <h3 className={detailCaseTitleHover}>{study.title}</h3>
-              <p className={detailCaseDescHover}>{study.description}</p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {study.technologies.map((tech) => (
-                  <span key={tech} className={detailCaseTechTagHover}>
-                    {tech}
-                  </span>
-                ))}
+      <div className="service-detail-projects">
+        {service.caseStudies.map((study) => {
+          const [modelId, modelIcon] = getProjectModel(study, service.id, iconName);
+          return (
+            <article key={study.id} className="service-detail-project">
+              <ServiceModelPreview modelId={modelId} label={study.title} iconName={modelIcon} />
+              <div className="service-detail-project-copy">
+                <p className="service-detail-eyebrow">{study.client ?? service.category}</p>
+                <h3>{study.title}</h3>
+                <p className="service-detail-muted">{study.description}</p>
+                <ul className="service-detail-tags mt-3" aria-label="Project technologies">
+                  {[...new Set(study.technologies)].map((tech) => (
+                    <li className="service-detail-tag" key={tech}>{tech}</li>
+                  ))}
+                </ul>
+                <a
+                  href={`#study-${study.id}`}
+                  className="service-detail-link service-detail-project-link"
+                  aria-label={`View case study for ${study.title}`}
+                >
+                  View Case Study <ArrowIcon />
+                </a>
               </div>
-              <Link href={`#study-${study.id}`} className={detailCaseLinkHover}>
-                View Case Study <span aria-hidden><ArrowIcon /></span>
-              </Link>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

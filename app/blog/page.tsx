@@ -1,6 +1,6 @@
 import { BlogHero, BlogArticles, BlogContact } from "./BlogSections";
 import type { Metadata } from "next";
-import { tw } from "../lib/tw";
+import "./blog-overview.css";
 
 export const metadata: Metadata = {
   title: "Blog — Canopy Arc",
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <div className={tw.pageShellBottom}>
+    <div className="blog-overview">
       <BlogHero />
 
       <BlogArticles />

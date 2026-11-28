@@ -1,93 +1,66 @@
 import Heading from "../../../ui/Heading";
-import type { CaseStudy, Service } from "../../../../content/pages/services/services";
+import type { CaseStudy } from "../../../../content/pages/services/services";
 import { SERVICE_PROCESS_STEPS, SERVICE_WHY_CHOOSE } from "../../../../content/pages/services/detail-shared";
-import GlowHoverCard from "../../../ui/GlowHoverCard";
 import CheckIcon from "./CheckIcon";
-import {
-  detailCheckIconHover,
-  detailCheckItemHover,
-  detailPanelGlow,
-  detailProcessStepBadge,
-  detailProcessStepDesc,
-  detailProcessStepTitle,
-  detailSectionTitleHover,
-  detailTestimonialAvatar,
-  detailTestimonialBox,
-  detailTestimonialMeta,
-  detailTestimonialName,
-  detailTestimonialQuote,
-} from "./service-detail-styles";
 
 type Props = {
-  service: Service;
   whatWeBuild: string[];
-  testimonialStudy: CaseStudy | undefined;
+  outcomeStudy: CaseStudy | undefined;
 };
 
-export default function ServiceInfoGrid({ service, whatWeBuild, testimonialStudy }: Props) {
+export default function ServiceInfoGrid({ whatWeBuild, outcomeStudy }: Props) {
+  const extraItems = whatWeBuild.length - 8;
+
   return (
-    <section className="service-info-grid mt-8 grid gap-8 overflow-visible lg:grid-cols-3">
-      <GlowHoverCard className={detailPanelGlow}>
-        <Heading className={detailSectionTitleHover}>What We Build</Heading>
-        <ul className="mt-5 space-y-3">
-          {whatWeBuild.map((item) => (
-            <li key={item} className={detailCheckItemHover}>
-              <span className={detailCheckIconHover}>
-                <CheckIcon />
-              </span>
-              <span>{item}</span>
-            </li>
+    <section className="service-detail-info" aria-label="Service overview">
+      <div>
+        <Heading>What we build</Heading>
+        <ul className="service-detail-checklist">
+          {whatWeBuild.slice(0, 8).map((item) => (
+            <li key={item}><CheckIcon /><span>{item}</span></li>
           ))}
         </ul>
-      </GlowHoverCard>
+        {extraItems > 0 && (
+          <details className="service-detail-disclosure">
+            <summary>Show {extraItems} more deliverables</summary>
+            <ul className="service-detail-checklist">
+              {whatWeBuild.slice(8).map((item) => (
+                <li key={item}><CheckIcon /><span>{item}</span></li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
 
-      <GlowHoverCard className={detailPanelGlow}>
-        <Heading className={detailSectionTitleHover}>Our Development Process</Heading>
-        <ol className="mt-5 space-y-4">
+      <div>
+        <Heading>How we deliver</Heading>
+        <ol className="service-detail-process">
           {SERVICE_PROCESS_STEPS.map((step) => (
-            <li key={step.step} className="flex gap-3">
-              <span className={detailProcessStepBadge}>{step.step}</span>
+            <li key={step.step}>
+              <span className="service-detail-step" aria-hidden="true">{step.step}</span>
               <div>
-                <p className={detailProcessStepTitle}>{step.title}</p>
-                <p className={detailProcessStepDesc}>{step.description}</p>
+                <h3>{step.title}</h3>
+                <p className="service-detail-muted">{step.description}</p>
               </div>
             </li>
           ))}
         </ol>
-      </GlowHoverCard>
+      </div>
 
-      <GlowHoverCard className={detailPanelGlow}>
-        <Heading className={detailSectionTitleHover}>Why Choose Canopy Arc?</Heading>
-        <ul className="mt-5 space-y-3">
+      <div>
+        <Heading>Why Canopy Arc</Heading>
+        <ul className="service-detail-checklist">
           {SERVICE_WHY_CHOOSE.map((item) => (
-            <li key={item} className={detailCheckItemHover}>
-              <span className={detailCheckIconHover}>
-                <CheckIcon />
-              </span>
-              <span>{item}</span>
-            </li>
+            <li key={item}><CheckIcon /><span>{item}</span></li>
           ))}
         </ul>
-
-        {testimonialStudy ? (
-          <blockquote className={detailTestimonialBox}>
-            <p className={detailTestimonialQuote}>
-              &ldquo;{testimonialStudy.outcome}&rdquo;
-            </p>
-            <footer className="relative z-1 mt-4 flex items-center gap-3">
-              <span className={detailTestimonialAvatar}>
-                {(testimonialStudy.client ?? "CA").slice(0, 2).toUpperCase()}
-              </span>
-              <div>
-                <p className={detailTestimonialName}>
-                  {testimonialStudy.client ?? "Client Partner"}
-                </p>
-                <p className={detailTestimonialMeta}>{service.name} Project</p>
-              </div>
-            </footer>
-          </blockquote>
-        ) : null}
-      </GlowHoverCard>
+        {outcomeStudy && (
+          <div className="service-detail-outcome">
+            <p className="service-detail-eyebrow">{outcomeStudy.client ?? "Project outcome"}</p>
+            <p className="service-detail-muted mt-2">{outcomeStudy.outcome}</p>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

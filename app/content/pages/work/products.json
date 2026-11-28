@@ -4,6 +4,11 @@
     "name": "Sahai AI",
     "description": "A voice-first health companion for older adults and their families.",
     "overview": "Older adults can log symptoms, medication, and daily updates by speaking in Hindi or English. Families can review those updates in a dashboard and receive reminders or alerts.",
+    "capabilities": [
+      { "title": "Voice check-ins", "description": "Record symptoms and daily updates by speaking in Hindi or English." },
+      { "title": "Medication tracking", "description": "Keep medication entries alongside daily updates and use reminders to follow routines." },
+      { "title": "Family dashboard", "description": "Give families one place to review check-ins and see reminders or alerts." }
+    ],
     "image": "/story/sahai-site.webp",
     "url": "https://sahaiai.vercel.app/",
     "category": "AI & SaaS",
@@ -16,6 +21,11 @@
     "name": "Pannobaa Advisers",
     "description": "An advisory website for accounting, tax filing, and business compliance.",
     "overview": "The site organizes income-tax filing, GST registration, TDS, and accounting services and gives visitors a direct path to request a consultation.",
+    "capabilities": [
+      { "title": "Tax services", "description": "Show income-tax filing, GST registration, and TDS services in a browsable catalog." },
+      { "title": "Accounting and compliance", "description": "Help businesses find relevant accounting and compliance support." },
+      { "title": "Consultation inquiries", "description": "Give prospective clients a direct way to request a consultation." }
+    ],
     "image": "/story/pannobaa-site.webp",
     "url": "https://www.pannobaa.com/",
     "category": "FinTech & Compliance",
@@ -27,6 +37,13 @@
     "id": "zyapaar",
     "name": "Zyapaar Mobile",
     "description": "B2B marketplace Android application connecting wholesalers and retailers with real-time inventory, trade flows, and secure payments.",
+    "overview": "Zyapaar brings wholesale buying and selling into one Android app. Retailers can check inventory and place trade orders, while wholesalers can manage their listings and transactions from the same marketplace.",
+    "capabilities": [
+      { "title": "Live inventory", "description": "Show available stock so buyers can make decisions before placing an order." },
+      { "title": "Trade workflows", "description": "Connect wholesalers and retailers through a shared ordering process." },
+      { "title": "In-app payments", "description": "Let buyers complete transactions within the marketplace." }
+    ],
+    "liveLabel": "View on Google Play",
     "url": "https://play.google.com/store/apps/details?id=com.zyapaar.mobile",
     "category": "Mobile App",
     "icon": "Smartphone",
@@ -37,6 +54,12 @@
     "id": "guestpostlinks",
     "name": "GuestPostLinks SEO Tools",
     "description": "Enterprise SEO toolkit for guest posting, outreach automation, domain authority tracking, and link-building campaign management.",
+    "overview": "GuestPostLinks brings outreach and link-building work together so SEO teams can track opportunities, monitor domain authority, and manage campaigns from one dashboard.",
+    "capabilities": [
+      { "title": "Guest posting", "description": "Organize publishing opportunities and their place in each campaign." },
+      { "title": "Outreach automation", "description": "Track outreach activity and keep follow-ups visible across campaigns." },
+      { "title": "Authority reporting", "description": "Review domain authority signals alongside link-building activity." }
+    ],
     "url": "https://share.google/yNwK3XFXpwdY8SGf4",
     "category": "SEO & Marketing",
     "icon": "Search",
@@ -47,6 +70,12 @@
     "id": "tender247",
     "name": "Tender247",
     "description": "Government tender discovery, e-procurement, global RFP aggregation, and end-to-end bid management for businesses.",
+    "overview": "Tender247 collects public procurement opportunities in one place and connects discovery to bid management. Businesses can find relevant tenders and requests for proposals, then manage the work needed to respond.",
+    "capabilities": [
+      { "title": "Tender discovery", "description": "Browse government tender notices and requests for proposals from multiple markets." },
+      { "title": "Bid management", "description": "Keep track of procurement opportunities as they move from review to submission." },
+      { "title": "Vendor submissions", "description": "Guide vendors through bid forms, document uploads, and submission checks." }
+    ],
     "url": "https://share.google/giffQM9vRPu0XNxhl",
     "category": "E-Procurement",
     "icon": "FileText",
@@ -57,6 +86,12 @@
     "id": "orme-industries",
     "name": "Orme Industries",
     "description": "Global industrial manufacturing website with product catalog, certifications, multilingual content, and international lead generation.",
+    "overview": "Orme Industries’ website gives international buyers a place to browse its products, review certifications, and send an inquiry. Multilingual content supports buyers across markets.",
+    "capabilities": [
+      { "title": "Product catalog", "description": "Help buyers browse manufacturing products and review relevant information." },
+      { "title": "Certifications", "description": "Make supporting credentials easy to find during supplier evaluation." },
+      { "title": "Multilingual inquiries", "description": "Provide multilingual content and a direct path for international inquiries." }
+    ],
     "url": "https://ormeindustries.com/",
     "category": "Industrial Web",
     "icon": "Factory",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServiceDetailView from "../../components/sections/services/detail/ServiceDetailView";
+import "./service-detail.css";
 import {
   getServiceById,
   servicesGrid,
@@ -31,7 +32,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   const related = servicesGrid.cards
     .filter((card) => card.tag === service.category && card.id !== service.id)
-    .map((card) => ({ id: card.id, title: card.title }));
+    .map(({ id, title, icon }) => ({ id, title, icon }));
 
   return <ServiceDetailView service={service} related={related} />;
 }
