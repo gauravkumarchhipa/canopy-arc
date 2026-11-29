@@ -1,13 +1,9 @@
 import { WorkHero, WorkImpact, WorkContact } from "./WorkSections";
-import type { Metadata } from "next";
+import { publicPageMetadata } from "../lib/seo";
 import WorkGrid from "../components/sections/work/WorkGrid";
-import { workHero } from "../content/pages/work/hero";
 import "./work-overview.css";
 
-export const metadata: Metadata = {
-  title: `${workHero.title} ${workHero.titleAccent} — Canopy Arc`,
-  description: workHero.subtitle,
-};
+export const metadata = publicPageMetadata("/work");
 
 export default function WorkPage() {
   return (

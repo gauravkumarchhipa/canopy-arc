@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
+import { publicPageMetadata } from "../lib/seo";
 import Link from "next/link";
 import PolicyPage, { type PolicySection } from "../components/layout/PolicyPage";
 import SculptureVisual from "../components/three/SculptureVisual";
 
-export const metadata: Metadata = {
-  title: "Terms of Service — Canopy Arc",
-  description: "Terms for browsing and using the Canopy Arc website, contacting us, and using a website account.",
-};
+export const metadata = publicPageMetadata("/terms");
 
 const sections: PolicySection[] = [
   {

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { publicPageMetadata } from "../lib/seo";
 import PageHero from "../components/PageHero";
 import PlanGridSection from "./sections/PlanGridSection";
 import ComparisonStripSection from "./sections/ComparisonStripSection";
@@ -6,11 +6,7 @@ import MiniFaqSection from "./sections/MiniFaqSection";
 import CtaSection from "./sections/CtaSection";
 import { tw } from "../lib/tw";
 
-export const metadata: Metadata = {
-  title: "Pricing — SAHAI",
-  description:
-    "Free for the essentials, paid plans for unlimited care. Family Care, Premium Care, and NRI Care — pick what fits your family.",
-};
+export const metadata = publicPageMetadata("/pricing");
 
 export default function PricingPage() {
   return (

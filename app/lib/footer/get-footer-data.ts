@@ -11,9 +11,16 @@ function buildContact(
   const contact: FooterContact = {};
 
   for (const row of rows ?? []) {
-    if (row.item_key === "address") contact.address = row.value;
+    if (
+      row.item_key === "address" &&
+      row.value.replace(/\s+/g, " ").trim() !== "123 Innovation Drive, Tech City, CA 94043, USA"
+    ) {
+      contact.address = row.value;
+    }
     if (row.item_key === "email") contact.email = row.value;
-    if (row.item_key === "phone") contact.phone = row.value;
+    if (row.item_key === "phone" && row.value.replace(/\D/g, "") !== "14151234567") {
+      contact.phone = row.value;
+    }
     if (row.item_key === "hours") contact.hours = row.value;
   }
 

@@ -25,7 +25,7 @@ export const SECTIONS: FaqSection[] = [
         a: "Yes. We partner with early-stage founders building MVPs and with enterprises modernizing legacy platforms. The engagement model scales — from focused sprints to long-term product teams.",
       },
       {
-        q: "Can you join an project already in progress?",
+        q: "Can you join a project already in progress?",
         a: "Often, yes. We audit the codebase, delivery process, and roadmap first, then recommend whether to stabilize, extend, or rebuild. We only take over when we can add clear value without unnecessary risk.",
       },
     ],

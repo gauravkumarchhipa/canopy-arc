@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { publicPageMetadata } from "../lib/seo";
 import PageHero from "../components/PageHero";
 import BenefitsSection from "./sections/BenefitsSection";
 import HowItWorksSection from "./sections/HowItWorksSection";
@@ -7,11 +7,7 @@ import SocialProofSection from "./sections/SocialProofSection";
 import CtaSection from "./sections/CtaSection";
 import { tw } from "../lib/tw";
 
-export const metadata: Metadata = {
-  title: "For doctors — SAHAI",
-  description:
-    "Join the SAHAI verified doctor network. Voice and video consultations, full patient context, digital prescriptions — all in one place.",
-};
+export const metadata = publicPageMetadata("/for-doctors");
 
 export default function ForDoctorsPage() {
   return (

@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
+import { publicPageMetadata } from "../lib/seo";
 import PageHero from "../components/PageHero";
 import DeleteAccountFormSection from "./sections/DeleteAccountFormSection";
 import ClosingSection from "./sections/ClosingSection";
 import { tw } from "../lib/tw";
 
-export const metadata: Metadata = {
-  title: "Delete account — SAHAI",
-  description:
-    "Request deletion of your SAHAI account and personal data. We process requests within two working days.",
-};
+export const metadata = publicPageMetadata("/delete-account");
 
 export default function DeleteAccountPage() {
   return (

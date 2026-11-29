@@ -11,7 +11,8 @@ import {
 } from "./FooterIcons";
 
 export default function FooterBrand({ data }: { data: FooterData }) {
-  const { contact, social } = data;
+  const { contact } = data;
+  const social = data.social.filter(({ href }) => href.trim() && href.trim() !== "#");
   return (
     <div className="footer-brand">
       <Link

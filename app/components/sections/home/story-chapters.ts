@@ -4,7 +4,7 @@ export const chapters = [
     art: "spark",
     name: "The Idea",
     title: ["Every extraordinary", "idea begins with a spark."],
-    description: "We design and build web platforms, mobile apps, and connected systems for businesses.",
+    description: "Canopy Arc designs and builds web platforms, mobile apps, cloud infrastructure, and AI tools for businesses.",
     services: [],
   },
   {

@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
+import { publicPageMetadata } from "../lib/seo";
 import Link from "next/link";
 import PolicyPage, { type PolicySection } from "../components/layout/PolicyPage";
 import SculptureVisual from "../components/three/SculptureVisual";
 import { THEME_COOKIE } from "../lib/theme";
 
-export const metadata: Metadata = {
-  title: "Cookie Policy — Canopy Arc",
-  description: "What the Canopy Arc website stores in your browser and how to manage it.",
-};
+export const metadata = publicPageMetadata("/cookies");
 
 const sections: PolicySection[] = [
   {

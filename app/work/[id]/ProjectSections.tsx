@@ -49,6 +49,19 @@ export function ProjectOverview({ project }: { project: ProductLink }) {
           {project.highlight && <div><dt>Project type</dt><dd>{project.highlight}</dd></div>}
         </dl>
       </section>
+      {project.id === "sahai-ai" && (
+        <section className="project-detail-panel" aria-labelledby="sahai-resources">
+          <Heading id="sahai-resources">Explore Sahai AI</Heading>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+            <li><Link className="project-detail-link" href="/features">Sahai AI features</Link></li>
+            <li><Link className="project-detail-link" href="/how-it-works">How Sahai AI works</Link></li>
+            <li><Link className="project-detail-link" href="/pricing">Sahai AI plans</Link></li>
+            <li><Link className="project-detail-link" href="/for-doctors">Sahai AI for doctors</Link></li>
+            <li><Link className="project-detail-link" href="/privacy-policy">Sahai AI privacy policy</Link></li>
+            <li><Link className="project-detail-link" href="/delete-account">Sahai AI account deletion</Link></li>
+          </ul>
+        </section>
+      )}
       {!!project.capabilities?.length && (
         <section aria-labelledby="project-capabilities-title">
           <Heading id="project-capabilities-title">What the project delivers</Heading>

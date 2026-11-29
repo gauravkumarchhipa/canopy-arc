@@ -1,5 +1,5 @@
 import { AboutHero } from "./AboutHero";
-import type { Metadata } from "next";
+import { publicPageMetadata } from "../lib/seo";
 import StudioMetrics from "../components/layout/StudioMetrics";
 import { aboutHero } from "../content/pages/about/hero";
 import AboutPillarsSection from "./sections/AboutPillarsSection";
@@ -12,11 +12,7 @@ import ValuesSection from "./sections/ValuesSection";
 import WhySection from "./sections/WhySection";
 import "./about-overview.css";
 
-export const metadata: Metadata = {
-  title: "About Us — Canopy Arc",
-  description:
-    "Canopy Arc is a global team of engineers, designers, and strategists delivering enterprise-grade web, mobile, cloud, and AI solutions with performance, security, and great UX.",
-};
+export const metadata = publicPageMetadata("/about");
 
 export default function AboutPage() {
   return (

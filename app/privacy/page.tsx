@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { publicPageMetadata } from "../lib/seo";
 import PolicyPage from "../components/layout/PolicyPage";
 import { chapters } from "../components/sections/home/story-chapters";
 import StoryStill from "../components/sections/home/StoryStill";
@@ -6,10 +6,7 @@ import ProtectionVisual from "./ProtectionVisual";
 
 const protectionPose = chapters.findIndex(({ id }) => id === "the-protection");
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — Canopy Arc",
-  description: "How Canopy Arc handles website inquiries, account information, cookies, and privacy requests.",
-};
+export const metadata = publicPageMetadata("/privacy");
 
 const sections = [
   {

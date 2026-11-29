@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { publicPageMetadata } from "../lib/seo";
 import PageHero from "../components/PageHero";
 import FlowStepsSection from "./sections/FlowStepsSection";
 import ChannelsSection from "./sections/ChannelsSection";
@@ -6,11 +6,7 @@ import ArchitectureSection from "./sections/ArchitectureSection";
 import CtaSection from "./sections/CtaSection";
 import { tw } from "../lib/tw";
 
-export const metadata: Metadata = {
-  title: "How it works — SAHAI",
-  description:
-    "From a single voice message to a structured event, an alert, a reminder, a phone call. The SAHAI flow, end to end.",
-};
+export const metadata = publicPageMetadata("/how-it-works");
 
 export default function HowItWorksPage() {
   return (

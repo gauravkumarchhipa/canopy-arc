@@ -12,7 +12,9 @@ export type BlogPost = {
 };
 
 export type BlogPostBody = {
-  paragraphs: string[];
+  model: string;
+  intro: string;
+  sections: { id: string; title: string; text: string }[];
 };
 
 export const blogPosts = posts as BlogPost[];
@@ -34,6 +36,7 @@ export function getBlogPost(slug: string) {
 
 export function formatBlogDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", {
+    timeZone: "UTC",
     month: "short",
     day: "numeric",
     year: "numeric",

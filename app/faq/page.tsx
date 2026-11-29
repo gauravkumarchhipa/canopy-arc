@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
+import { publicPageMetadata } from "../lib/seo";
 import PageHero from "../components/PageHero";
 import FaqList from "../components/FaqList";
 import { SECTIONS } from "./sections/faq-data";
 import StillCuriousSection from "./sections/StillCuriousSection";
 import { tw } from "../lib/tw";
 
-export const metadata: Metadata = {
-  title: "FAQ — Canopy Arc",
-  description:
-    "Common questions about working with Canopy Arc — services, process, timelines, pricing, security, and support. Answered plainly.",
-};
+export const metadata = publicPageMetadata("/faq");
 
 export default function FaqPage() {
   return (

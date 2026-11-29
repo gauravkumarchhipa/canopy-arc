@@ -1,9 +1,12 @@
+import { PRIVATE_ROBOTS } from "../../lib/seo";
 ﻿import { headers } from "next/headers";
 import Button from "../../components/ui/Button";
 import Heading from "../../components/ui/Heading";
 import Link from "next/link";
 import ResetAppRedirect from "./ResetAppRedirect";
 import { PLAY_STORE_URL } from "./reset-app";
+
+export const metadata = { title: "Reset your Sahai AI password", robots: PRIVATE_ROBOTS };
 
 export default async function ForgotPasswordDeepLinkPage({
   params,

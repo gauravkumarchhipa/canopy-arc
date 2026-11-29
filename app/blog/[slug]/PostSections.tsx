@@ -1,64 +1,103 @@
+import Link from "next/link";
 import Heading from "../../components/ui/Heading";
 import StudioHero from "../../components/layout/StudioHero";
 import Button from "../../components/ui/Button";
 import ArrowIcon from "../../components/ui/ArrowIcon";
-import GlowHoverCard from "../../components/ui/GlowHoverCard";
-import { glowHoverCardLabel, glowHoverCardText, glowHoverCardTitle } from "../../components/ui/glow-card-styles";
 import { formatBlogDate, type BlogPost, type BlogPostBody } from "../../content/pages/blog/posts";
+import { brand } from "../../content/shared/brand";
+import PostModel from "./PostModel";
 
-export function PostHero({ post }: { post: BlogPost }) {
+export function PostHero({ post }: { post: BlogPost & BlogPostBody }) {
   return (
-    <StudioHero>
-      <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-        {post.category} · {formatBlogDate(post.date)} · {post.readTime}
-      </p>
-      <Heading level={1} className="mt-4 font-display text-[clamp(2rem,4.5vw,3rem)] leading-[1.08] tracking-tight">
-        {post.title}
-      </Heading>
-      <p className="mt-5 text-base leading-relaxed text-muted">{post.excerpt}</p>
-
-      <div className="mt-5 flex flex-wrap gap-2">
-        {post.tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded-full border border-line bg-background/70 px-3 py-1 text-xs text-muted"
-          >
-            {tag}
-          </span>
-        ))}
+    <StudioHero className="post-detail-hero" aria-labelledby="post-title">
+      <div className="post-detail-shell post-detail-hero-inner">
+        <Link className="post-detail-link" href="/blog#blog-articles">
+          <ArrowIcon direction="left" /> Back to Blog
+        </Link>
+        <div className="post-detail-hero-grid">
+          <div>
+            <p className="post-detail-category">{post.category}</p>
+            <Heading level={1} id="post-title">{post.title}</Heading>
+            <p className="post-detail-excerpt">{post.excerpt}</p>
+            <div className="post-detail-meta">
+              <Link href="/about">{brand.name}</Link>
+              <span aria-hidden="true">·</span>
+              <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{post.readTime}</span>
+            </div>
+            <ul className="post-detail-tags" aria-label="Article topics">
+              {post.tags.map((tag) => <li key={tag}>{tag}</li>)}
+            </ul>
+            <Button as="a" href="#post-article" variant="header-primary" className="post-detail-read">
+              Read Article <ArrowIcon direction="down" />
+            </Button>
+          </div>
+          <PostModel key={post.slug} title={post.title} model={post.model} />
+        </div>
       </div>
     </StudioHero>
   );
 }
 
-export function PostArticle({ paragraphs }: BlogPostBody) {
+export function PostArticle({ post }: { post: BlogPostBody }) {
   return (
-    <GlowHoverCard className="mt-10 p-6 sm:p-8">
-      <p className={glowHoverCardLabel}>Article</p>
-      <div className={`${glowHoverCardText} mt-6 space-y-5 text-base leading-relaxed`}>
-        {paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+    <div className="post-detail-reading" id="post-article">
+      <nav className="post-detail-contents" aria-labelledby="post-contents-title">
+        <p id="post-contents-title">On this page</p>
+        <ul>
+          {post.sections.map(({ id, title }) => (
+            <li key={id}><a href={`#${id}`}>{title}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="post-detail-copy">
+        <p className="post-detail-intro">{post.intro}</p>
+        {post.sections.map(({ id, title, text }) => (
+          <section id={id} key={id} aria-labelledby={`${id}-title`}>
+            <Heading id={`${id}-title`}>{title}</Heading>
+            <p>{text}</p>
+          </section>
         ))}
       </div>
-    </GlowHoverCard>
+    </div>
+  );
+}
+
+export function RelatedPosts({ posts }: { posts: BlogPost[] }) {
+  if (!posts.length) return null;
+
+  return (
+    <section className="post-detail-related" aria-labelledby="related-posts-title">
+      <header>
+        <Heading id="related-posts-title">Keep reading</Heading>
+        <Link className="post-detail-link" href="/blog#blog-articles">All Articles <ArrowIcon /></Link>
+      </header>
+      <ul>
+        {posts.map((post) => (
+          <li key={post.slug}>
+            <Link href={`/blog/${post.slug}`} prefetch={false} className="post-detail-panel post-detail-related-link">
+              <div className="post-detail-meta"><span>{post.category}</span><span aria-hidden="true">·</span><span>{post.readTime}</span></div>
+              <strong>{post.title}</strong>
+              <span className="post-detail-related-excerpt">{post.excerpt}</span>
+              <ArrowIcon />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
 export function PostContact() {
   return (
-    <GlowHoverCard className="mt-8 flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center">
+    <section className="post-detail-panel post-detail-contact" aria-labelledby="post-contact-title">
       <div>
-        <Heading className={glowHoverCardTitle}>Ready to start your project?</Heading>
-        <p className={`${glowHoverCardText} mt-2`}>
-          We help teams ship web, mobile, and AI products — from idea to production.
-        </p>
+        <Heading id="post-contact-title">Ready to start your project?</Heading>
+        <p>We help teams build and launch web, mobile, and AI products.</p>
       </div>
-      <Button variant="header-primary"
-        href="/contact"
-        className={`relative z-1 shrink-0`}
-      >
-        Contact Us <ArrowIcon direction="right" />
-      </Button>
-    </GlowHoverCard>
+      <Button variant="header-primary" href="/contact#contact-inquiry">Contact Us <ArrowIcon /></Button>
+    </section>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IS_PREVIEW, PRIVATE_ROBOTS, SITE_NAME, SITE_URL } from "./lib/seo";
 import { cookies } from "next/headers";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
@@ -28,34 +29,18 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Canopy Arc — We build digital experiences that connect & protect",
-  description:
-    "Enterprise-grade web, mobile, cloud, and AI solutions. We design and engineer scalable, secure, and future-ready products that drive real business impact.",
-  keywords: [
-    "Canopy Arc",
-    "web development",
-    "mobile apps",
-    "AI and machine learning",
-    "cloud and devops",
-    "UI/UX design",
-    "data engineering",
-  ],
-  openGraph: {
-    title: "Canopy Arc — Digital solutions",
-    description:
-      "We build scalable, secure, and future-ready products: web, mobile, cloud, AI, and design.",
-    type: "website",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  robots: IS_PREVIEW ? PRIVATE_ROBOTS : undefined,
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
   },
   icons: {
-    icon: [
-      { url: "/favicon-mark.png", type: "image/svg+xml" },
-      { url: "/favicon-mark.png", sizes: "512x512", type: "image/png" },
-      { url: "/favicon-mark.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-mark.png", sizes: "192x192", type: "image/png" },
-      { url: "/favicon-mark.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: [{ url: "/favicon-mark.png", sizes: "180x180", type: "image/png" }],
-    shortcut: "/favicon.ico",
+    icon: [{ url: "/favicon-mark.png", type: "image/png" }],
+    apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
   },
 };
 
