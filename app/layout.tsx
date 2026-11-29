@@ -39,10 +39,6 @@ export const metadata: Metadata = {
       ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
       : undefined,
   },
-  icons: {
-    icon: [{ url: "/favicon-mark.png", type: "image/png" }],
-    apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
-  },
 };
 
 export default async function RootLayout({

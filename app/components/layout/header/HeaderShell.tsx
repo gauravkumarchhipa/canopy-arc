@@ -1,11 +1,26 @@
 "use client";
 
 import Button from "../../ui/Button";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { tw } from "../../../lib/tw";
 
 const MobileMenu = dynamic(() => import("./MobileMenu"), { ssr: false });
+
+type InstallPromptEvent = Event & {
+  prompt: () => Promise<unknown>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+};
+
+const standaloneMode = "(display-mode: standalone)";
+const subscribeStandalone = (onChange: () => void) => {
+  const mode = window.matchMedia(standaloneMode);
+  mode.addEventListener("change", onChange);
+  return () => mode.removeEventListener("change", onChange);
+};
+const isStandalone = () =>
+  window.matchMedia(standaloneMode).matches ||
+  Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
 
 type Props = {
   logo: ReactNode;
@@ -24,8 +39,43 @@ export default function HeaderShell({
 }: Props) {
   const [open, setOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const [installed, setInstalled] = useState(false);
+  const standalone = useSyncExternalStore(subscribeStandalone, isStandalone, () => false);
   const header = useRef<HTMLElement>(null);
   const closeMenu = useCallback(() => setOpen(false), []);
+
+  useEffect(() => {
+    const onInstallPrompt = (event: Event) => {
+      if (window.matchMedia("(min-width: 64rem)").matches) return;
+      event.preventDefault();
+      setInstallPrompt(event as InstallPromptEvent);
+    };
+    const onInstalled = () => {
+      setInstalled(true);
+      setInstallPrompt(null);
+    };
+    window.addEventListener("beforeinstallprompt", onInstallPrompt);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onInstallPrompt);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+
+  async function installApp() {
+    if (!installPrompt) return false;
+
+    setInstallPrompt(null);
+    try {
+      await installPrompt.prompt();
+      const { outcome } = await installPrompt.userChoice;
+      if (outcome === "accepted") setInstalled(true);
+      return true;
+    } catch {
+      return false;
+    }
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -117,7 +167,12 @@ export default function HeaderShell({
       </header>
 
       {hasOpened && (
-        <MobileMenu open={open} onClose={closeMenu} contactEmail={contactEmail} />
+        <MobileMenu
+          open={open}
+          onClose={closeMenu}
+          contactEmail={contactEmail}
+          onInstallApp={installed || standalone ? undefined : installApp}
+        />
       )}
     </>
   );

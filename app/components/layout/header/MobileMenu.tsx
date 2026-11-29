@@ -1,21 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { Download } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { NAV } from "./nav-data";
 import HeaderCtaButtons from "./HeaderCtaButtons";
+import Button from "../../ui/Button";
 import { tw } from "../../../lib/tw";
 
 type Props = {
   open: boolean;
   onClose: () => void;
   contactEmail?: string;
+  onInstallApp?: () => Promise<boolean>;
 };
 
-export default function MobileMenu({ open, onClose, contactEmail }: Props) {
+export default function MobileMenu({ open, onClose, contactEmail, onInstallApp }: Props) {
   const pathname = usePathname();
   const menu = useRef<HTMLDivElement>(null);
+  const [installHelp, setInstallHelp] = useState("");
+
+  async function handleInstall() {
+    if (installHelp) {
+      setInstallHelp("");
+      return;
+    }
+    if (await onInstallApp?.()) return;
+
+    const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    setInstallHelp(isAppleMobile
+      ? "In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add."
+      : "Open your browser menu, then choose Install app or Add to Home Screen.");
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -118,6 +136,22 @@ export default function MobileMenu({ open, onClose, contactEmail }: Props) {
             }}
           >
             <HeaderCtaButtons stacked className="[&_a]:w-full" onNavigate={onClose} />
+            {onInstallApp && (
+              <div className="space-y-2">
+                <Button
+                  variant="header-ghost"
+                  className="w-full"
+                  aria-expanded={Boolean(installHelp)}
+                  aria-controls="mobile-install-help"
+                  onClick={handleInstall}
+                >
+                  <Download size={16} aria-hidden="true" /> Install Canopy Arc
+                </Button>
+                <p id="mobile-install-help" hidden={!installHelp} className="px-2 text-center text-sm leading-relaxed text-muted" role="status">
+                  {installHelp}
+                </p>
+              </div>
+            )}
             {contactEmail ? (
               <a
                 href={`mailto:${contactEmail}`}

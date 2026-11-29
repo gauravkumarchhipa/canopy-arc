@@ -5,7 +5,7 @@
 // headers, so the browser HTTP cache handles them correctly. Caching them in
 // the SW caused stale-JS hydration mismatches when chunk URLs collided across
 // dev and prod sessions.
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE_PAGES = `sahai-pages-${VERSION}`;
 const CACHE_ASSETS = `sahai-assets-${VERSION}`;
 
