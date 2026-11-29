@@ -1,18 +1,11 @@
 "use client";
 
+import { useState } from "react";
+import { Plus, Minus } from "lucide-react";
 import Heading from "../../ui/Heading";
 import Button from "../../ui/Button";
 import ArrowIcon from "../../ui/ArrowIcon";
-import { useState } from "react";
 import type { Vacancy } from "../../../content/pages/careers/vacancies";
-import GlowHoverCard from "../../ui/GlowHoverCard";
-import {
-  vacancyApplyLink,
-  vacancyDescription,
-  vacancyMeta,
-  vacancyTag,
-  vacancyTitle,
-} from "./careers-styles";
 
 type Props = {
   vacancies: Vacancy[];
@@ -22,65 +15,49 @@ type Props = {
 export default function VacancyList({ vacancies, onApply }: Props) {
   const [expanded, setExpanded] = useState<string | null>(vacancies[0]?.id ?? null);
 
+  if (vacancies.length === 0) return <p className="careers-empty">There are no open roles at the moment.</p>;
+
   return (
-    <div className="space-y-4">
+    <ul className="careers-roles">
       {vacancies.map((role) => {
         const isOpen = expanded === role.id;
-        return (
-          <GlowHoverCard
-            key={role.id}
-            className="cursor-pointer p-6 sm:p-7"
-            onClick={() => setExpanded(isOpen ? null : role.id)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setExpanded(isOpen ? null : role.id);
-              }
-            }}
-            role="button"
-            tabIndex={0}
-            aria-expanded={isOpen}
-          >
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0 flex-1">
-                <p className={vacancyMeta}>
-                  {role.department} · {role.type} · {role.location}
-                </p>
-                <Heading className={vacancyTitle}>{role.title}</Heading>
-              </div>
-              <span
-                className="relative z-1 text-lg leading-none text-muted transition-colors duration-[400ms] group-hover:text-foreground"
-                aria-hidden
-              >
-                {isOpen ? "−" : "+"}
-              </span>
-            </div>
+        const detailsId = `career-details-${role.id}`;
 
-            {isOpen ? (
-              <>
-                <p className={vacancyDescription}>{role.description}</p>
-                <div className="relative z-1 mt-4 flex flex-wrap gap-2">
-                  {role.tags.map((tag) => (
-                    <span key={tag} className={vacancyTag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <Button variant="unstyled"
-                  type="button"
-                  className={vacancyApplyLink}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onApply(role.id);
-                  }}
-                >
-                  Apply for this role <ArrowIcon direction="right" />
-                </Button>
-              </>
-            ) : null}
-          </GlowHoverCard>
+        return (
+          <li key={role.id} className="careers-role" data-open={isOpen}>
+            <Heading level={3}>
+              <Button
+                id={`career-role-${role.id}`}
+                aria-expanded={isOpen}
+                aria-controls={detailsId}
+                variant="unstyled"
+                className="careers-role-toggle"
+                onClick={() => setExpanded(isOpen ? null : role.id)}
+              >
+                <span>
+                  <span className="careers-role-title">{role.title}</span>
+                  <span className="careers-role-meta">{role.department} · {role.type} · {role.location}</span>
+                </span>
+                <span className="careers-role-icon" aria-hidden="true">
+                  {isOpen ? <Minus size={16} /> : <Plus size={16} />}
+                </span>
+              </Button>
+            </Heading>
+
+            <div id={detailsId} className="careers-role-detail" hidden={!isOpen}>
+              <p>{role.description}</p>
+              {role.tags.length > 0 && (
+                <ul className="careers-role-tags" aria-label="Relevant skills">
+                  {role.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              )}
+              <Button variant="unstyled" className="careers-text-link" onClick={() => onApply(role.id)}>
+                Apply for this role <ArrowIcon />
+              </Button>
+            </div>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

@@ -24,6 +24,7 @@ const sculptureLabels = {
   cookies: "Layered metal cookie with a bite and a privacy shield badge",
   terms: "Layered agreement pages with a bronze seal",
   blog: "An open sculptural journal with layered pages and a bronze bookmark",
+  careers: "Three ascending architectural frames with bronze inlays on a shared foundation",
 };
 
 export default function SculptureVisual({
@@ -93,7 +94,7 @@ export default function SculptureVisual({
       >
         <svg
           className="sculpture-fallback"
-          data-loading={compact && available === undefined ? "" : undefined}
+          data-loading={compact && variant !== "careers" && available === undefined ? "" : undefined}
           viewBox="0 0 480 400"
           aria-hidden="true"
           fill="none"
@@ -128,6 +129,13 @@ export default function SculptureVisual({
               <path d="M240 292c-42-25-89-30-149-21V112c62-10 108-4 149 23 41-27 87-33 149-23v159c-60-9-107-4-149 21Z" />
               <path d="M240 135v157m-149-15v8c60-9 107-4 149 21 42-25 89-30 149-21v-8M259 293v27l8-5 8 5v-31" />
               <path opacity=".6" d="M116 151c35-3 64 0 91 10m-91 15c35-3 64 0 91 10m-91 15c30-3 55 0 79 7m78-47c27-10 56-13 91-10m-91 35c27-10 56-13 91-10m-79 32c24-7 49-10 79-7" />
+            </g>
+          ) : variant === "careers" ? (
+            <g stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+              <path d="M65 302h340l20 19H46zM46 321v9h379v-9" />
+              <path opacity=".55" d="M225 295V115l128-55v235h-26V100l-76 33v162z" />
+              <path opacity=".75" d="M155 295V148l128-51v198h-26V136l-76 33v126z" />
+              <path d="M85 295V183l128-46v158h-26V175l-76 27v93z" />
             </g>
           ) : variant === "about" ? (
             <g stroke="currentColor" strokeWidth="2">

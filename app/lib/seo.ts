@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { brand } from "../content/shared/brand";
+import { SITE_URL } from "./site-url";
 
 export const SITE_NAME = brand.name;
 export const SITE_ALIASES = ["CanopyArc", "Canopy-Arc"];
-export const SITE_URL = new URL(
-  process.env.SITE_URL || "https://canopy-arc.vercel.app",
-).origin;
 export const IS_PREVIEW = process.env.VERCEL_ENV === "preview";
 
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).href;
@@ -24,8 +22,8 @@ export const PRIVATE_ROBOTS = { index: false, follow: false };
 
 export const publicPages = {
   "/": {
-    title: "Canopy Arc | Web, Mobile, Cloud & AI Development",
-    description: "Canopy Arc designs and builds websites, mobile apps, cloud platforms, and AI tools. Explore our services, meet the team, and see the products we’ve built.",
+    title: "Canopy Arc | Software Development Studio",
+    description: "Canopy Arc is a software development studio that builds websites, mobile apps, cloud infrastructure, and AI tools. Explore our services and case studies.",
   },
   "/about": {
     title: "About Canopy Arc",

@@ -1354,6 +1354,27 @@ footer > div:first-child:not(:last-child) {
 .footer-link-badge {
   font-size: clamp(0.6875rem, 0.65rem + 0.1vw, 0.75rem);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-navigation a[href="/careers"] .footer-link-badge[data-in-view="true"] {
+    animation: footer-hiring-pulse 1.35s ease-out 2;
+  }
+}
+
+@keyframes footer-hiring-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 transparent;
+    transform: translateY(0);
+  }
+  28% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 17%, transparent);
+    transform: translateY(-2px);
+  }
+  75% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
 .footer-connect-row {
   display: grid;
   grid-template-columns: 2fr 1fr;

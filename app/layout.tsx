@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { IS_PREVIEW, PRIVATE_ROBOTS, SITE_NAME, SITE_URL } from "./lib/seo";
+import { IS_PREVIEW, PRIVATE_ROBOTS, SITE_NAME } from "./lib/seo";
+import { SITE_URL } from "./lib/site-url";
 import { cookies } from "next/headers";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";

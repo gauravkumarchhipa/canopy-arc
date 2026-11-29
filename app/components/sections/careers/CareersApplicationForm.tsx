@@ -1,141 +1,105 @@
 "use client";
 
-import Heading from "../../ui/Heading";
+import { useState, type FormEvent } from "react";
 import Button from "../../ui/Button";
 import Dropdown from "../../ui/Dropdown";
-import { Check } from "lucide-react";
-import { useState } from "react";
-import { z } from "zod";
-import type { Vacancy } from "../../../content/pages/careers/vacancies";
 import ArrowIcon from "../../ui/ArrowIcon";
-import GlowHoverCard from "../../ui/GlowHoverCard";
-import {
-  glowHoverCardEyebrow,
-  glowHoverCardFooter,
-  glowHoverCardHeading,
-  glowHoverCardInput,
-  glowHoverCardLabel,
-  glowHoverCardTextarea,
-} from "../../ui/glow-card-styles";
-
-const Schema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  role: z.string().min(1),
-  portfolio: z.string().optional(),
-  message: z.string().min(20),
-});
+import type { Vacancy } from "../../../content/pages/careers/vacancies";
 
 type Props = {
   vacancies: Vacancy[];
-  selectedRoleId?: string;
+  email?: string;
   role: string;
   onRoleChange: (role: string) => void;
 };
 
-export default function CareersApplicationForm({ vacancies, selectedRoleId, role, onRoleChange }: Props) {
-  const [status, setStatus] = useState<"idle" | "sent">("idle");
+export default function CareersApplicationForm({ vacancies, email, role, onRoleChange }: Props) {
+  const [status, setStatus] = useState("");
+
+  function openDraft(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!email) return;
+
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name") ?? "").trim();
+    const applicantEmail = String(form.get("email") ?? "").trim();
+    const portfolio = String(form.get("portfolio") ?? "").trim();
+    const message = String(form.get("message") ?? "").trim();
+    const selectedRole = vacancies.find((vacancy) => vacancy.id === role);
+
+    if (name.length < 2 || message.length < 20 || !selectedRole) {
+      setStatus("Enter your name, select a role, and include a cover note of at least 20 characters.");
+      return;
+    }
+
+    const subject = encodeURIComponent(`Canopy Arc application — ${selectedRole.title}`);
+    const body = encodeURIComponent([
+      `Name: ${name}`,
+      `Email: ${applicantEmail}`,
+      `Role: ${selectedRole.title}`,
+      ...(portfolio ? [`Portfolio / LinkedIn: ${portfolio}`] : []),
+      "",
+      message,
+    ].join("\r\n"));
+
+    setStatus("Review and send the draft in your email app.");
+    window.location.assign(`mailto:${email}?subject=${subject}&body=${body}`);
+  }
+
+  if (!email || vacancies.length === 0) {
+    return (
+      <div className="careers-form">
+        <p>{vacancies.length ? "Get in touch for help with your application." : "You can still send us an open application."}</p>
+        <Button variant="header-primary" href={email ? `mailto:${email}` : "/contact"}>
+          {email ? "Email Canopy Arc" : "Contact Canopy Arc"} <ArrowIcon />
+        </Button>
+      </div>
+    );
+  }
 
   return (
-    <GlowHoverCard
-      as="form"
-      id="apply"
-      className="mt-6 scroll-mt-32 p-6 sm:p-7"
-      onSubmit={(e) => {
-        e.preventDefault();
-        const fd = new FormData(e.currentTarget);
-        const payload = {
-          name: String(fd.get("name") ?? ""),
-          email: String(fd.get("email") ?? ""),
-          role: String(fd.get("role") ?? ""),
-          portfolio: String(fd.get("portfolio") ?? ""),
-          message: String(fd.get("message") ?? ""),
-        };
-        if (!Schema.safeParse(payload).success) return;
-        setStatus("sent");
-        setTimeout(() => setStatus("idle"), 3500);
-        e.currentTarget.reset();
-        if (selectedRoleId) onRoleChange(selectedRoleId);
-      }}
+    <form
+      className="careers-form"
+      aria-labelledby="application-title"
+      action={`mailto:${email}`}
+      method="post"
+      encType="text/plain"
+      onSubmit={openDraft}
+      onChange={() => setStatus("")}
     >
-      <p className={glowHoverCardEyebrow}>Apply now</p>
-      <Heading className={`${glowHoverCardHeading} mt-2`}>Send your application</Heading>
-
-      <div className="relative z-1 mt-6 grid gap-6 sm:grid-cols-2">
-        <label className="block">
-          <span className={glowHoverCardLabel}>Name</span>
-          <input
-            name="name"
-            required
-            minLength={2}
-            className={glowHoverCardInput}
-            placeholder="Your full name"
-          />
+      <div className="careers-form-pair">
+        <label>
+          <span>Name</span>
+          <input name="name" required minLength={2} autoComplete="name" placeholder="Your full name" />
         </label>
-        <label className="block">
-          <span className={glowHoverCardLabel}>Email</span>
-          <input
-            name="email"
-            required
-            type="email"
-            className={glowHoverCardInput}
-            placeholder="you@email.com"
-          />
+        <label>
+          <span>Email</span>
+          <input name="email" type="email" required autoComplete="email" placeholder="you@email.com" />
         </label>
       </div>
 
-      <label className="relative z-1 mt-6 block">
-        <span className={glowHoverCardLabel}>Role</span>
-        <Dropdown
-          name="role"
-          required
-          value={role}
-          onChange={(e) => onRoleChange(e.target.value)}
-          className="mt-2 w-full"
-        >
-          <option value="" disabled>
-            Select an open role
-          </option>
-          {vacancies.map((v) => (
-            <option key={v.id} value={v.id}>
-              {v.title}
-            </option>
-          ))}
+      <label>
+        <span id="careers-role-label">Role</span>
+        <Dropdown aria-labelledby="careers-role-label" name="role" required value={role} onChange={(event) => onRoleChange(event.target.value)} className="careers-role-select" size="lg">
+          <option value="" disabled>Select an open role</option>
+          {vacancies.map((vacancy) => <option key={vacancy.id} value={vacancy.id}>{vacancy.title}</option>)}
         </Dropdown>
       </label>
 
-      <label className="relative z-1 mt-6 block">
-        <span className={glowHoverCardLabel}>Portfolio / LinkedIn</span>
-        <input
-          name="portfolio"
-          type="url"
-          className={glowHoverCardInput}
-          placeholder="https://linkedin.com/in/you"
-        />
+      <label>
+        <span>Portfolio or LinkedIn <small>Optional</small></span>
+        <input name="portfolio" type="url" autoComplete="url" placeholder="https://…" />
       </label>
 
-      <label className="relative z-1 mt-6 block">
-        <span className={glowHoverCardLabel}>Cover note</span>
-        <textarea
-          name="message"
-          required
-          minLength={20}
-          rows={5}
-          className={glowHoverCardTextarea}
-          placeholder="Tell us about your experience and why you'd be a great fit…"
-        />
+      <label>
+        <span>Cover note</span>
+        <textarea name="message" required minLength={20} rows={4} placeholder="Tell us about your experience and why this role interests you." />
       </label>
 
-      <div className="relative z-1 mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <Button variant="header-primary" type="submit" className={`text-sm`}>
-          {status === "sent" ? (
-            <>Application sent <Check size="1.15em" aria-hidden="true" focusable="false" /></>
-          ) : (
-            <>Submit Application <ArrowIcon direction="right" /></>
-          )}
-        </Button>
-        <p className={glowHoverCardFooter}>We review every application within 5 working days.</p>
+      <div className="careers-form-footer">
+        <Button variant="header-primary" type="submit">Open email draft <ArrowIcon /></Button>
+        <p role="status">{status || "Send your application from your email app."}</p>
       </div>
-    </GlowHoverCard>
+    </form>
   );
 }

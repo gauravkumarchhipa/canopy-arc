@@ -14,13 +14,14 @@ export default function EditorialMotion() {
     const seen = new WeakSet<Element>();
     const selector =
       "[data-motion], .premium-page-intro h1, .premium-service-card, .premium-work-card, .premium-glow-card, .section-heading, .commitment-editorial, .work-heading, .editorial-project, .home-contact";
+    const hiringBadgeSelector = '.footer-navigation a[href="/careers"] .footer-link-badge';
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           observer.unobserve(entry.target);
           entry.target.setAttribute("data-in-view", "true");
-          if (media.matches) return;
+          if (media.matches || entry.target.matches(hiringBadgeSelector)) return;
           const title = entry.target.tagName === "H1";
           const frames = title
             ? [
@@ -60,6 +61,7 @@ export default function EditorialMotion() {
     };
     const main = document.getElementById("main-content");
     if (main) scan(main);
+    document.querySelectorAll(hiringBadgeSelector).forEach((badge) => observer.observe(badge));
     const mutations = new MutationObserver((records) =>
       records.forEach((record) => {
         record.addedNodes.forEach((node) => {

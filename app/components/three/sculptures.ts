@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { studioFinishes } from "./studio-finishes";
 
-export type SculptureVariant = "security" | "team" | "about" | "cookies" | "terms" | "blog";
+export type SculptureVariant = "security" | "team" | "about" | "cookies" | "terms" | "blog" | "careers";
 
 function journalPoint(side: number, u: number, v: number, depth: number) {
   const arch = Math.sin(Math.PI * u);
@@ -277,6 +277,45 @@ export function buildSculpture(variant: SculptureVariant) {
       new THREE.Vector3(0.91, -0.57, 0.55),
     ], 0.023, halo);
     group.rotation.set(0.16, -0.37, -0.13);
+  } else if (variant === "careers") {
+    // Three interlocking frames rise above a shared foundation.
+    const frame = new THREE.Shape();
+    frame.moveTo(-0.8, -1.08);
+    frame.lineTo(-0.8, 0.57);
+    frame.lineTo(0.80, 1.18);
+    frame.lineTo(0.80, -1.08);
+    frame.closePath();
+    const opening = new THREE.Path();
+    opening.moveTo(-0.53, -0.80);
+    opening.lineTo(0.53, -0.80);
+    opening.lineTo(0.53, 0.78);
+    opening.lineTo(-0.53, 0.38);
+    opening.closePath();
+    frame.holes.push(opening);
+
+    const geometry = new THREE.ExtrudeGeometry(frame, {
+      depth: 0.27, bevelEnabled: true, bevelSize: 0.045,
+      bevelThickness: 0.048, bevelSegments: 4, curveSegments: 12,
+    });
+    const tiers = [
+      { x: -0.91, y: -0.24, z: 0.42, height: 0.85, material: ceramic },
+      { x: 0, y: 0, z: 0, height: 1.08, material: silver },
+      { x: 0.91, y: 0.23, z: -0.42, height: 1.30, material: ceramic },
+    ];
+    for (const { x, y, z, height, material } of tiers) {
+      const tier = add(geometry, [material, silver], [x, y, z]);
+      tier.scale.y = height;
+      const trace = new THREE.CurvePath<THREE.Vector3>();
+      const corners = [[-0.66, -0.92], [-0.66, 0.48], [0.66, 0.98], [0.66, -0.92], [-0.66, -0.92]];
+      const points = corners.map(([px, py]) => new THREE.Vector3(x + px, y + py * height, z + 0.326));
+      for (let index = 1; index < points.length; index++) {
+        trace.add(new THREE.LineCurve3(points[index - 1], points[index]));
+      }
+      add(new THREE.TubeGeometry(trace, 76, 0.013, 6, true), halo);
+    }
+    add(new RoundedBoxGeometry(3.82, 0.13, 1.66, 4, 0.055), graphite, [0, -1.37, 0]);
+    add(new RoundedBoxGeometry(3.62, 0.055, 1.48, 3, 0.026), silver, [0, -1.28, 0]);
+    group.rotation.set(0.02, 0.24, -0.045);
   } else if (variant === "blog") {
     ceramic.side = silver.side = graphite.side = THREE.DoubleSide;
     for (const side of [-1, 1]) {

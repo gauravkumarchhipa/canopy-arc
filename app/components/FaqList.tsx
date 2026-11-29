@@ -9,7 +9,7 @@ type Section = { title: string; items: Item[] };
 
 export default function FaqList({ sections }: { sections: Section[] }) {
   return (
-    <section className="relative pb-12 sm:pb-20 md:pb-28">
+    <section className="relative pt-10 pb-12 sm:pt-14 sm:pb-20 md:pb-28 lg:pt-16">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
         <div className="space-y-16 md:space-y-20">
           {sections.map((section) => (
